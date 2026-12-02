@@ -30,8 +30,7 @@ def bronze_sources(force=False):
 
 def silver_frames(force=False):
     from . import silver_frames as m
-    if not _skip(m.OUT, force):
-        m.run()
+    m.run()  # a minute of CPU; always rebuilt so rule changes apply
 
 
 def silver_detections(force=False):
@@ -41,8 +40,7 @@ def silver_detections(force=False):
 
 def silver_boxes_enriched(force=False):
     from . import silver_boxes_enriched as m
-    if not _skip(m.OUT, force):
-        m.run()
+    m.run()  # cheap, and its inputs (shards, frames, classifier scores) change; always rebuild
 
 
 def silver_context(force=False):

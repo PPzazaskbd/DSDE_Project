@@ -31,8 +31,7 @@ YOLO_CONF = 0.10       # keep low-confidence boxes; the threshold is chosen in s
 VEHICLE_CLASSES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
 
 # frame quality (Q5, Q13)
-DAYLIGHT_SUN_ELEV = 0.0     # degrees; sun above the horizon
-DARK_DAY_BRIGHTNESS = 40.0  # mean grey level; darker than this while the sun is up means a stale night frame
+DAYLIGHT_SUN_ELEV = 6.0     # degrees; at 0-3 degrees the audit found dark headlight frames
 
 
 def ensure_dirs():

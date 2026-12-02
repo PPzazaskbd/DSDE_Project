@@ -1,16 +1,20 @@
 """Step 3, silver_frames: one row per image with time features and validity flags (Q5, Q13).
 
 A frame is never deleted. `is_valid` is False with a reason when the first matching rule fires:
-  unreadable     - file could not be read or decoded
-  bad_name       - no timestamp in the filename
-  out_of_range   - timestamp outside 25-31 Aug 2026
-  blank          - a PNG placeholder or a mostly white frame
-  duplicate_ts   - a second file for the same camera and timestamp
-  frozen         - pixels identical to an earlier frame of the same camera (stale image served again)
-  stale_night    - dark image while the sun is up (an old night frame served again)
+  unreadable     file could not be read or decoded
+  bad_name       no timestamp in the filename
+  out_of_range   timestamp outside 25-31 Aug 2026
+  blank          a PNG placeholder or a mostly white frame
+  test_card      not a camera image size (246x205 colour bars from the streaming software)
+  corrupt        neon-green decode error or grey H.264 wash (thresholds from the data audit)
+  duplicate_ts   a second file for the same camera and timestamp
+  frozen         pixels identical to an earlier frame of the same camera (stale image served again)
+A brightness-based "stale night frame" rule was tried and dropped: camera auto-gain keeps night frames as bright
+as cloudy mornings (it flagged normal 09:00 frames). Stale frames that repeat pixels are caught as frozen.
+`is_daylight` needs a valid frame with the sun at least DAYLIGHT_SUN_ELEV degrees up; at 0-3 degrees the
+audit found dark frames with headlights on.
 Output: data/silver/frames.parquet
 """
-from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -25,7 +29,9 @@ OUT = config.SILVER / "frames.parquet"
 BKK = ZoneInfo("Asia/Bangkok")
 
 BLANK_WHITE_FRAC = 0.90
-STALE_SUN_ELEV = 10.0  # only call a dark frame stale when the sun is clearly up
+MIN_WIDTH = 300
+GREEN_CAST_FRAC = 0.30
+GREY_WASH_CONTRAST = 16.0
 
 
 def cameras() -> pd.DataFrame:
@@ -52,38 +58,42 @@ def build(img: pd.DataFrame) -> pd.DataFrame:
     df["sun_elev"] = sun_elevation(df)
 
     df = df.sort_values(["camera_id", "ts", "file"]).reset_index(drop=True)
-    decoded = df.get("decoded", pd.Series(False, index=df.index)).fillna(False).astype(bool)
-    start, end = pd.Timestamp(config.STUDY_START), pd.Timestamp(config.STUDY_END) + pd.Timedelta(days=1)
-    blank = (df["format"] == "png") | (df["white_frac"].fillna(0) >= BLANK_WHITE_FRAC)
+    decoded = df["decoded"].astype("boolean").fillna(False).astype(bool) if "decoded" in df else \
+        pd.Series(False, index=df.index)
+    start = pd.Timestamp(config.STUDY_START)
+    end = pd.Timestamp(config.STUDY_END) + pd.Timedelta(days=1)
+    col = lambda name, fill: df[name].fillna(fill) if name in df else pd.Series(fill, index=df.index)  # noqa: E731
+    blank = (df["format"] == "png") | (col("white_frac", 0.0) >= BLANK_WHITE_FRAC)
+    test_card = decoded & (col("width", MIN_WIDTH) < MIN_WIDTH)
+    corrupt = (col("green_cast_frac", 0.0) > GREEN_CAST_FRAC) | (decoded & (col("contrast", 99.0) < GREY_WASH_CONTRAST))
     dup_ts = df.duplicated(["camera_id", "ts"], keep="first") & df.ts.notna()
-    # frozen: any earlier frame of the same camera with identical pixels (blank frames are handled separately)
-    frozen = df.pixel_hash.notna() & ~blank & df.duplicated(["camera_id", "pixel_hash"], keep="first")
-    stale_night = (df.sun_elev > STALE_SUN_ELEV) & (df.brightness < config.DARK_DAY_BRIGHTNESS)
+    frozen = df.pixel_hash.notna() & ~blank & ~test_card & df.duplicated(["camera_id", "pixel_hash"], keep="first")
 
     rules = [
         ("unreadable", ~decoded),
         ("bad_name", df.ts.isna()),
         ("out_of_range", (df.ts < start) | (df.ts >= end)),
         ("blank", blank),
+        ("test_card", test_card),
+        ("corrupt", corrupt),
         ("duplicate_ts", dup_ts),
         ("frozen", frozen),
-        ("stale_night", stale_night),
     ]
     reason = pd.Series(pd.NA, index=df.index, dtype="string")
     for name, mask in rules:
         reason = reason.mask(reason.isna() & mask.fillna(False), name)
     df["invalid_reason"] = reason
-    df["is_valid"] = reason.isna()
-    df["is_daylight"] = df.is_valid & (df.sun_elev > config.DAYLIGHT_SUN_ELEV)
+    df["is_valid"] = reason.isna().astype(bool)
+    df["is_daylight"] = (df.is_valid & (df.sun_elev >= config.DAYLIGHT_SUN_ELEV)).astype(bool)
     return df
 
 
-def run() -> "Path":
+def run():
     config.ensure_dirs()
     df = build(pd.read_parquet(SRC))
     df.to_parquet(OUT, index=False)
     counts = df.invalid_reason.fillna("valid").value_counts().to_dict()
-    print(f"silver_frames: {len(df):,} frames {counts} -> {OUT}")
+    print(f"silver_frames: {len(df):,} frames {counts}, daylight {int(df.is_daylight.sum()):,} -> {OUT}")
     return OUT
 
 

@@ -28,7 +28,10 @@ Each row is a decision the user made in the design interview. Open questions are
 | Q21 | Code layout: `src/cctv/` for step modules, `flows/pipeline.py`, `config.py`, `data/{bronze,silver,gold}` (git-ignored), and `tests/`. |
 | Q23 | Interchanges come from a hand-written CSV of about 17 entries (14 cross-line pairs plus Hua Mak), naming the GTFS stop IDs each one joins. |
 
-All interview questions were answered on 2 Dec 2026.
+| D1 | After the audit, taxis are identified by a crop classifier trained now on about 1,500 crops the user labels by hand as taxi, other car, other vehicle, not a vehicle, or unsure. Train, validation and test crops come from different sites. The patched colour rule (yellow and green combined, pink widened, orange dropped) stays as a baseline. This brings forward the classifier upgrade planned in Q9. |
+| D2 | A passenger car is a box YOLO labels car after merging cross-class duplicates, plus any bus or truck box the classifier calls a taxi. Buses and trucks are otherwise out of the denominator. |
+
+All interview questions were answered on 2 Dec 2026. The audit findings and fixes are in `docs/audit/SUMMARY.md`.
 
 ## Facts checked during the interview
 - **BTS is mislabelled in GTFS.** The feed codes all BTS lines as route type 0, tram. Select lines by operator and line name instead.

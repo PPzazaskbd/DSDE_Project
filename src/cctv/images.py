@@ -68,10 +68,12 @@ def measures(img: np.ndarray) -> dict:
     """Cheap per-image measurements; the rules that use them live in silver_frames."""
     grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    b, g, r = (img[..., i].astype(np.int16) for i in range(3))
     return {
         "brightness": float(grey.mean()),
         "contrast": float(grey.std()),
         "sharpness": float(cv2.Laplacian(grey, cv2.CV_64F).var()),
         "saturation": float(hsv[..., 1].mean()),
         "white_frac": float((grey >= 245).mean()),
+        "green_cast_frac": float(((g - np.maximum(r, b)) > 40).mean()),  # corrupted neon-green decode
     }

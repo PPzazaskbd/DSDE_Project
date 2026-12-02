@@ -39,7 +39,8 @@ def test_png_named_jpg_is_detected_by_content():
 
 
 def _frames(rows):
-    base = dict(file="f.jpg", path="p", decoded=True, format="jpeg", white_frac=0.0, brightness=120.0)
+    base = dict(file="f.jpg", path="p", decoded=True, format="jpeg", white_frac=0.0, brightness=120.0,
+                width=352, contrast=40.0, green_cast_frac=0.0)
     return pd.DataFrame([base | r for r in rows])
 
 
@@ -50,12 +51,40 @@ def test_frame_rules(monkeypatch):
         dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 0), pixel_hash="a"),
         dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 10), pixel_hash="a"),                    # frozen
         dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 20), pixel_hash="b", format="png"),      # blank
-        dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 30), pixel_hash="c", brightness=10.0),   # stale night
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 30), pixel_hash="c", width=246),        # test card
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 40), pixel_hash="f", contrast=5.0),     # grey wash
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12, 50), pixel_hash="g", green_cast_frac=0.5),  # neon green
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 6, 5), pixel_hash="h"),                     # twilight
         dict(camera_id=1, ts=datetime(2026, 9, 2, 12, 0), pixel_hash="d"),                      # out of range
         dict(camera_id=1, ts=datetime(2026, 8, 26, 22, 0), pixel_hash="e", brightness=10.0),    # real night
     ]))
     got = dict(zip(df.ts.dt.strftime("%d %H:%M"), df.invalid_reason.fillna("valid")))
-    assert got == {"26 12:00": "valid", "26 12:10": "frozen", "26 12:20": "blank",
-                   "26 12:30": "stale_night", "02 12:00": "out_of_range", "26 22:00": "valid"}
-    night = df[df.ts.dt.hour == 22].iloc[0]
-    assert not night.is_daylight
+    assert got == {"26 12:00": "valid", "26 12:10": "frozen", "26 12:20": "blank", "26 12:30": "test_card",
+                   "26 12:40": "corrupt", "26 12:50": "corrupt", "02 12:00": "out_of_range",
+                   "26 22:00": "valid", "26 06:05": "valid"}
+    daylight = dict(zip(df.ts.dt.strftime("%d %H:%M"), df.is_daylight))
+    assert daylight["26 12:00"] and not daylight["26 22:00"] and not daylight["26 06:05"]  # sun below 6 deg
+
+
+def test_merge_cross_class_keeps_one_box_and_all_labels():
+    from cctv.boxes import merge_cross_class
+    d = pd.DataFrame([
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12), cls="truck", conf=0.8, x1=0, y1=0, x2=10, y2=10),
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12), cls="car", conf=0.6, x1=0, y1=0, x2=10, y2=10.5),
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12), cls="car", conf=0.9, x1=50, y1=50, x2=60, y2=60),
+        dict(camera_id=1, ts=datetime(2026, 8, 26, 12), cls="motorcycle", conf=0.9, x1=0, y1=0, x2=10, y2=10),
+    ])
+    m = merge_cross_class(d)
+    assert len(m) == 3
+    merged = m[m.x2 == 10].query("cls != 'motorcycle'").iloc[0]
+    assert merged.cls == "truck" and merged.classes == "car+truck" and merged.car_conf == 0.6
+
+
+def test_static_flag_uses_overlap_not_grid():
+    from cctv.silver_boxes_enriched import enrich
+    ts = [datetime(2026, 8, 26, 12, m) for m in range(0, 60, 10)]
+    raw = pd.DataFrame([dict(camera_id=1, ts=t, cls="car", conf=0.9, x1=7.0 + i % 2, y1=7.0, x2=40.0 + i % 2,
+                             y2=30.0, f_pink=0, f_yellow=0, f_green=0, f_red=0) for i, t in enumerate(ts)])
+    frames = pd.DataFrame(dict(camera_id=1, ts=ts, is_valid=True, invalid_reason=None, is_daylight=True))
+    out = enrich(raw, frames)
+    assert out.is_static.all()  # jitter across the old 8 px grid line no longer breaks it

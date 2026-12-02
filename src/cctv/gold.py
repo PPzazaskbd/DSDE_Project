@@ -28,17 +28,18 @@ def frame_counts() -> pd.DataFrame:
         "vehicles": b.cls.notna(),
         "cars": b.eligible_car,
         "taxis": b.is_taxi,
-        "red_cars": b.is_red_car,
+        "rule_taxis": b.rule_taxi & b.eligible_car,
+        "rule_taxis_red": b.rule_taxi_red & b.eligible_car,
         "motorcycles": b.cls.eq("motorcycle"),
-        "big_vehicles": b.is_big,
+        "bus_truck": b.cls.isin(["bus", "truck"]) & ~b.is_taxi,
     }
     parts = []
     for suffix, keep in (("", ~b.is_static), ("_incl_static", pd.Series(True, index=b.index))):
         agg = pd.DataFrame({f"n_{k}{suffix}": (v & keep).astype(int) for k, v in flags.items()})
         agg[["camera_id", "ts"]] = b[["camera_id", "ts"]]
         parts.append(agg.groupby(["camera_id", "ts"]).sum())
-    for h in ("pink", "orange", "yellow", "green"):
-        agg = (b.taxi_colour.eq(h) & ~b.is_static).astype(int).rename(f"n_taxi_{h}")
+    for h in ("pink", "yellowgreen", "red"):
+        agg = (b.rule_colour.eq(h) & b.eligible_car & ~b.is_static).astype(int).rename(f"n_rule_{h}")
         parts.append(pd.concat([b[["camera_id", "ts"]], agg], axis=1).groupby(["camera_id", "ts"]).sum())
     counts = pd.concat(parts, axis=1)
     cols = ["camera_id", "ts", "date", "hour", "slot", "dow", "is_weekend", "sun_elev", "brightness", "sharpness",
@@ -54,7 +55,8 @@ def frame_counts() -> pd.DataFrame:
     else:
         out["mm_1h"] = pd.NA
         out["is_dry"] = pd.NA
-    out["in_thesis"] = out.is_valid & out.is_daylight & out.is_dry.eq(True)
+    dry = out.is_dry.astype("boolean").fillna(False).astype(bool)  # missing rain is never dry
+    out["in_thesis"] = (out.is_valid.astype(bool) & out.is_daylight.astype(bool) & dry).astype(bool)
     return out
 
 
@@ -64,7 +66,7 @@ def camera_hour(fc: pd.DataFrame) -> pd.DataFrame:
     g = v.groupby(["camera_id", "date", "hour"])
     out = g[num].sum()
     out["frames"] = g.size()
-    out["dry_frames"] = g.is_dry.apply(lambda s: int(s.eq(True).sum()))
+    out["dry_frames"] = g.in_thesis.sum()
     out["mm_1h_max"] = g.mm_1h.max()
     return out.reset_index()
 
@@ -87,7 +89,8 @@ def camera_summary(fc: pd.DataFrame) -> pd.DataFrame:
     s["taxis"] = t.n_taxis.sum()
     s["taxi_share"] = share(s.taxis, s.cars)
     s["taxi_share_incl_static"] = share(t.n_taxis_incl_static.sum(), t.n_cars_incl_static.sum())
-    s["taxi_share_incl_red"] = share(t.n_taxis.sum() + t.n_red_cars.sum(), s.cars)
+    s["rule_taxi_share"] = share(t.n_rule_taxis.sum(), s.cars)
+    s["rule_taxi_share_incl_red"] = share(t.n_rule_taxis_red.sum(), s.cars)
     s["taxi_share_all_daylight"] = share(d.n_taxis.sum(), d.n_cars.sum())
     s = s.reset_index()
     if CAMERA_CONTEXT.exists():
