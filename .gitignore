@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data and old project (large, not versioned)
+data/
+archive/
+work/
+models/
+runs/
+*.pt
+data_slice/
