@@ -1,0 +1,278 @@
+{
+  "funnel": {
+    "All frames": 61319,
+    "Valid": 60206,
+    "Valid, sun at 6\u00b0 or higher": 45831,
+    "...and dry (thesis frames)": 41492
+  },
+  "invalid_reasons": {
+    "frozen": 553,
+    "blank": 504,
+    "test_card": 33,
+    "corrupt": 23
+  },
+  "coverage_low_cells": {
+    "2026-08-27 00:00:00 07h": 0,
+    "2026-08-27 00:00:00 08h": 97
+  },
+  "cars_per_frame_weekday_peak_hour": 17,
+  "share_by_hour": {
+    "far": {
+      "6": 8.33,
+      "7": 7.45,
+      "8": 8.96,
+      "9": 10.21,
+      "10": 12.66,
+      "11": 12.44,
+      "12": 12.5,
+      "13": 12.63,
+      "14": 10.98,
+      "15": 9.58,
+      "16": 8.69,
+      "17": 8.7,
+      "18": 8.88
+    },
+    "middle": {
+      "6": 11.55,
+      "7": 8.51,
+      "8": 9.59,
+      "9": 11.11,
+      "10": 12.42,
+      "11": 13.93,
+      "12": 13.26,
+      "13": 12.21,
+      "14": 12.16,
+      "15": 11.52,
+      "16": 9.52,
+      "17": 10.61,
+      "18": 9.4
+    },
+    "near": {
+      "6": 13.81,
+      "7": 11.92,
+      "8": 11.15,
+      "9": 11.7,
+      "10": 13.9,
+      "11": 15.7,
+      "12": 14.5,
+      "13": 14.56,
+      "14": 13.76,
+      "15": 12.75,
+      "16": 9.96,
+      "17": 9.16,
+      "18": 9.19
+    }
+  },
+  "wet_share_by_day": {
+    "2026-08-25 00:00:00": 1.7,
+    "2026-08-26 00:00:00": 0.0,
+    "2026-08-27 00:00:00": 0.0,
+    "2026-08-28 00:00:00": 0.0,
+    "2026-08-29 00:00:00": 30.9,
+    "2026-08-30 00:00:00": 22.4,
+    "2026-08-31 00:00:00": 9.3
+  },
+  "wet_vs_dry_mean_share": {
+    "dry": {
+      "near": 12.94,
+      "middle": 12.08,
+      "far": 10.51
+    },
+    "wet": {
+      "near": 12.6,
+      "middle": 11.22,
+      "far": 11.28
+    }
+  },
+  "wet_vs_dry_cameras": 93,
+  "band_summary": {
+    "count": {
+      "far": 40.0,
+      "middle": 24.0,
+      "near": 36.0
+    },
+    "mean": {
+      "far": 10.73,
+      "middle": 11.87,
+      "near": 12.94
+    },
+    "50%": {
+      "far": 10.22,
+      "middle": 10.78,
+      "near": 10.71
+    },
+    "min": {
+      "far": 0.97,
+      "middle": 6.64,
+      "near": 4.71
+    },
+    "max": {
+      "far": 24.34,
+      "middle": 25.88,
+      "near": 65.55
+    }
+  },
+  "top5": [
+    {
+      "camera_id": 177,
+      "name_en": "Footbridge in front of Chatuchak Park on Phahon Yothin Road",
+      "band": "near",
+      "taxi_share": 65.5,
+      "dist_rail_m": 116.02685894720491
+    },
+    {
+      "camera_id": 139,
+      "name_en": "Footbridge in front of Horwang School on Phahon Yothin Road",
+      "band": "near",
+      "taxi_share": 31.5,
+      "dist_rail_m": 227.31721400683
+    },
+    {
+      "camera_id": 32,
+      "name_en": "Bang Yi Rue Intersection  on Phetkasem Road",
+      "band": "middle",
+      "taxi_share": 25.9,
+      "dist_rail_m": 902.1184088495551
+    },
+    {
+      "camera_id": 411,
+      "name_en": "Phra Athit Road",
+      "band": "far",
+      "taxi_share": 24.3,
+      "dist_rail_m": 1887.5184740158254
+    },
+    {
+      "camera_id": 82,
+      "name_en": "Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road",
+      "band": "near",
+      "taxi_share": 23.8,
+      "dist_rail_m": 155.75573290672176
+    }
+  ],
+  "bottom5": [
+    {
+      "camera_id": 301,
+      "name_en": "Aoo Tong Nok Intersection",
+      "band": "far",
+      "taxi_share": 1.0,
+      "dist_rail_m": 2187.194516212626
+    },
+    {
+      "camera_id": 572,
+      "name_en": "Jor Por Ror  Intersection",
+      "band": "far",
+      "taxi_share": 4.2,
+      "dist_rail_m": 1832.928368858917
+    },
+    {
+      "camera_id": 1362,
+      "name_en": "Nakhon Chai Si Intersection",
+      "band": "far",
+      "taxi_share": 4.7,
+      "dist_rail_m": 1532.4890586896647
+    },
+    {
+      "camera_id": 1408,
+      "name_en": "Central barrier in front of Cyber World Tower on Thiam Ruam Mit Road",
+      "band": "near",
+      "taxi_share": 4.7,
+      "dist_rail_m": 457.59768940385493
+    },
+    {
+      "camera_id": 112,
+      "name_en": "near the police box on Thiam Ruam Mit Road",
+      "band": "near",
+      "taxi_share": 4.8,
+      "dist_rail_m": 436.7767903695052
+    }
+  ],
+  "spearman_distance": {
+    "rho": -0.053,
+    "p": 0.601
+  },
+  "balance_medians": {
+    "places_500m": {
+      "near": 486.0,
+      "middle": 446.0,
+      "far": 229.0
+    },
+    "n_hotel_500m": {
+      "near": 21.0,
+      "middle": 17.5,
+      "far": 11.0
+    },
+    "n_transit_stops_300m": {
+      "near": 6.5,
+      "middle": 5.0,
+      "far": 7.0
+    },
+    "moto_share": {
+      "near": 0.087,
+      "middle": 0.07,
+      "far": 0.12
+    },
+    "cars": {
+      "near": 1797.5,
+      "middle": 1425.5,
+      "far": 1323.5
+    },
+    "% primary road or bigger": {
+      "near": 55.556,
+      "middle": 66.667,
+      "far": 22.5
+    }
+  },
+  "spearman_vs_share": {
+    "places within 500 m": {
+      "rho": 0.277,
+      "p": 0.005
+    },
+    "hotels within 500 m": {
+      "rho": 0.248,
+      "p": 0.013
+    },
+    "bus/boat stops within 300 m": {
+      "rho": 0.251,
+      "p": 0.012
+    },
+    "motorcycle share of vehicles": {
+      "rho": 0.07,
+      "p": 0.49
+    },
+    "eligible cars seen (thesis frames)": {
+      "rho": -0.077,
+      "p": 0.445
+    },
+    "road rank (1 = motorway/trunk)": {
+      "rho": -0.052,
+      "p": 0.61
+    },
+    "distance to rail": {
+      "rho": -0.053,
+      "p": 0.601
+    }
+  },
+  "rule_vs_classifier_rho": 0.45,
+  "vehicle_mix_pct": {
+    "taxis": {
+      "near": 8.7,
+      "middle": 7.6,
+      "far": 6.8
+    },
+    "other cars": {
+      "near": 59.5,
+      "middle": 58.7,
+      "far": 58.6
+    },
+    "motorcycles": {
+      "near": 14.4,
+      "middle": 16.8,
+      "far": 17.6
+    },
+    "buses and trucks": {
+      "near": 17.3,
+      "middle": 16.8,
+      "far": 17.0
+    }
+  }
+}
