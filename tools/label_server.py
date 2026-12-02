@@ -26,9 +26,13 @@ PAGE = 24
 VALID = {"car", "taxi", "other", "bad", "unsure"}
 
 
+ONLY = None  # optional list of crop ids (review sample), set with --ids FILE
+
+
 def load_candidates():
     with open(CANDIDATES, encoding="utf-8") as f:
-        return [r["crop_id"] for r in csv.DictReader(f) if (CROPS / f"{r['crop_id']}.jpg").exists()]
+        ids = [r["crop_id"] for r in csv.DictReader(f) if (CROPS / f"{r['crop_id']}.jpg").exists()]
+    return [i for i in ONLY if i in set(ids)] if ONLY else ids
 
 
 def load_labels():
@@ -147,6 +151,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if "--ids" in sys.argv:
+        with open(sys.argv[sys.argv.index("--ids") + 1], encoding="utf-8") as f:
+            ONLY = [r["crop_id"] for r in csv.DictReader(f)]
+        print(f"review mode: {len(ONLY)} crops")
     srv = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
     print("labelling page: http://127.0.0.1:8765")
     srv.serve_forever()

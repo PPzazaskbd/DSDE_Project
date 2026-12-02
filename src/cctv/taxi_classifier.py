@@ -3,7 +3,8 @@
     python -m cctv.taxi_classifier train     # build split folders, fine-tune, evaluate on the test sites
     python -m cctv.taxi_classifier score     # write data/silver/taxi_scores.parquet for every counted 4-wheeler
 
-Labels: reference/taxi_labels.csv (taxi, car, other, bad, unsure). Binary target: taxi vs not taxi;
+Labels: reference/taxi_labels.csv (human) and reference/taxi_labels_luna.csv (GPT-6 Luna pre-labels, D1b);
+values taxi, car, other, bad, unsure. Binary target: taxi vs not taxi;
 "unsure" crops are left out. Sites are camera groups linked by distances under 200 m, so two cameras on
 the same footbridge never sit on both sides of the split. Crops for training and scoring come from the same
 function, so the model sees identical inputs in both.
@@ -21,7 +22,8 @@ from . import config
 from .boxes import box_id
 from .images import read_bgr
 
-LABELS = config.REFERENCE / "taxi_labels.csv"
+LABELS = config.REFERENCE / "taxi_labels.csv"          # human labels
+LUNA_LABELS = config.REFERENCE / "taxi_labels_ai.csv"  # AI pre-labels, Gemini 4 Neon (D1b); human labels win
 CANDIDATES = config.DATA / "labels" / "candidates.csv"
 WORK = config.DATA / "classifier"
 SCORES = config.SILVER / "taxi_scores.parquet"
@@ -63,7 +65,12 @@ def sites() -> pd.Series:
 
 
 def labelled() -> pd.DataFrame:
-    lab = pd.read_csv(LABELS)
+    parts = []
+    if LUNA_LABELS.exists():
+        parts.append(pd.read_csv(LUNA_LABELS)[["crop_id", "label"]].assign(label_source="ai"))
+    if LABELS.exists():
+        parts.append(pd.read_csv(LABELS)[["crop_id", "label"]].assign(label_source="human"))
+    lab = pd.concat(parts).drop_duplicates("crop_id", keep="last")  # human rows come last and win
     cand = pd.read_csv(CANDIDATES)
     if "box_id" not in cand:
         cand["box_id"] = box_id(cand)

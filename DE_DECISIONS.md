@@ -29,6 +29,7 @@ Each row is a decision the user made in the design interview. Open questions are
 | Q23 | Interchanges come from a hand-written CSV of about 17 entries (14 cross-line pairs plus Hua Mak), naming the GTFS stop IDs each one joins. |
 
 | D1 | After the audit, taxis are identified by a crop classifier trained now on about 1,500 crops the user labels by hand as taxi, other car, other vehicle, not a vehicle, or unsure. Train, validation and test crops come from different sites. The patched colour rule (yellow and green combined, pink widened, orange dropped) stays as a baseline. This brings forward the classifier upgrade planned in Q9. |
+| D1b | The user changed D1 on 2 Dec: AI agents pre-label the crops from numbered contact sheets, and the user checks a random sample. GPT-6 Luna was tried first and failed: all 4 agents marked every tile unsure or wrote nothing. The user then chose Gemini 4 Neon. Agreement between the AI labels and the user is reported as label quality. The 48 crops the user labelled by hand are part of that check. |
 | D2 | A passenger car is a box YOLO labels car after merging cross-class duplicates, plus any bus or truck box the classifier calls a taxi. Buses and trucks are otherwise out of the denominator. |
 
 All interview questions were answered on 2 Dec 2026. The audit findings and fixes are in `docs/audit/SUMMARY.md`.
