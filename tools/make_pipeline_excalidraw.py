@@ -131,3 +131,25 @@ OUT.write_text(json.dumps({"type": "excalidraw", "version": 2, "source": "https:
                            "elements": elements, "appState": {"viewBackgroundColor": "#ffffff", "gridSize": None},
                            "files": {}}, indent=1), encoding="utf-8")
 print(f"{len(elements)} elements -> {OUT}")
+
+# an editable copy for the browser: the full Excalidraw editor with this scene loaded
+EDITOR = OUT.with_name("pipeline_editor.html")
+EDITOR.write_text("""<!doctype html>
+<html><head><meta charset="utf-8"><title>CCTV taxi pipeline</title>
+<script>window.EXCALIDRAW_ASSET_PATH = "https://cdn.jsdelivr.net/npm/@excalidraw/excalidraw@0.17.6/dist/";</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@excalidraw/excalidraw@0.17.6/dist/excalidraw.production.min.js"></script>
+<style>html, body, #app { margin: 0; height: 100%; }</style>
+</head><body><div id="app"></div>
+<script>
+const scene = """ + json.dumps({"elements": elements}) + """;
+ReactDOM.createRoot(document.getElementById("app")).render(
+  React.createElement(ExcalidrawLib.Excalidraw, {
+    initialData: { elements: scene.elements, appState: { viewBackgroundColor: "#ffffff" } },
+    excalidrawAPI: (api) => setTimeout(() => api.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: 0.95 }), 300),
+  })
+);
+</script></body></html>
+""", encoding="utf-8")
+print(f"editor -> {EDITOR}")
