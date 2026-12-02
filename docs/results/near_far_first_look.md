@@ -29,3 +29,13 @@ This is preliminary. There's no confounder adjustment yet; that belongs to the d
   - Adjust for place density and road class (`camera_context`).
   - Put uncertainty on each camera's share.
   - Decide whether static boxes belong in the primary definition.
+
+## Update: cars under 14 px removed (same limit as the classifier training crops)
+Cars smaller than 14 px got few taxi calls (4.6% against 11%), and far cameras have more of them (32% against 27% near), so they biased the far share down. After removing them, the eligible cars are 228,982 and the taxis 26,702, for a pooled share of 11.2%.
+
+| Definition | Near mean | Far mean | Near − far | 95% CI |
+|---|---|---|---|---|
+| Classifier, static excluded | 11.68% | 11.21% | +0.48 pt | −2.05 to +3.10 |
+| Classifier, static included | 12.94% | 10.73% | +2.20 pt | −1.29 to +6.79 |
+
+This run comes from a full Prefect flow (`flows/pipeline.py`).

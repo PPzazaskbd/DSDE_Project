@@ -9,8 +9,8 @@ Rules (re-runnable without the GPU; the audit fixes are in docs/audit/SUMMARY.md
   rule_taxi_red  sensitivity: rule_taxi or red >= TAXI_FRAC (pink taxis often render in the red range)
   clf_taxi       crop classifier says taxi (D1); null until data/silver/taxi_scores.parquet exists
   is_taxi        clf_taxi when scores exist, else rule_taxi
-  eligible_car   the taxi-share denominator: counted and (is_car or is_taxi), so a taxi YOLO called
-                 a bus or truck is recovered (D2)
+  eligible_car   the taxi-share denominator: counted, both sides >= ELIGIBLE_MIN_SIDE px (the classifier's
+                 training range), and (is_car or is_taxi), so a taxi YOLO called a bus or truck is recovered (D2)
   is_static      the box position (IoU >= STATIC_IOU) is occupied in >= STATIC_SHARE of the camera-day's valid
                  frames: parked cars, taxi ranks, signs. Flagged, never dropped; gold reports both ways.
 Output: data/silver/boxes.parquet
@@ -29,6 +29,7 @@ OUT = config.SILVER / "boxes.parquet"
 MERGE_IOU = 0.7
 COUNT_CONF = 0.25
 MIN_SIDE = 6
+ELIGIBLE_MIN_SIDE = 14  # classifier training crops were >= 14 px; smaller cars get few taxi calls (4.6% vs 11%)
 TAXI_FRAC = 0.22
 # chosen on validation sites so the predicted taxi rate matches the labelled rate (data/classifier/threshold.json)
 _TH = config.DATA / "classifier" / "threshold.json"
@@ -87,7 +88,9 @@ def enrich(raw: pd.DataFrame, frames: pd.DataFrame, scores: "pd.DataFrame | None
         d["taxi_prob"], d["clf_taxi"] = np.nan, pd.NA
         d["is_taxi"] = d.rule_taxi
         d["taxi_source"] = "rule"
-    d["eligible_car"] = d.is_counted & (d.is_car | d.is_taxi)
+    big_enough = (d.w >= ELIGIBLE_MIN_SIDE) & (d.h >= ELIGIBLE_MIN_SIDE)
+    d["eligible_car"] = d.is_counted & big_enough & (d.is_car | d.is_taxi)
+    d["is_taxi"] = d.is_taxi & big_enough  # numerator and denominator share the same size limit
 
     fr = frames[["camera_id", "ts", "is_valid", "invalid_reason", "is_daylight"]].copy()
     fr["ts"] = pd.to_datetime(fr["ts"])

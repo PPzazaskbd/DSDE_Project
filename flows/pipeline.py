@@ -24,6 +24,7 @@ bronze_images = as_task(steps.bronze_images)
 bronze_sources = as_task(steps.bronze_sources, retries=2)  # network
 silver_frames = as_task(steps.silver_frames)
 silver_detections = as_task(steps.silver_detections)
+taxi_scores = as_task(steps.taxi_scores)
 silver_boxes_enriched = as_task(steps.silver_boxes_enriched)
 silver_context = as_task(steps.silver_context)
 gold = as_task(steps.gold)
@@ -35,7 +36,8 @@ def pipeline(force: bool = False):
     sources = bronze_sources.submit(force)          # network fetches run alongside image inspection
     frames = silver_frames.submit(force, wait_for=[images])
     dets = silver_detections.submit(force, wait_for=[frames])
-    boxes = silver_boxes_enriched.submit(force, wait_for=[dets])
+    scores = taxi_scores.submit(force, wait_for=[dets])
+    boxes = silver_boxes_enriched.submit(force, wait_for=[scores])
     context = silver_context.submit(force, wait_for=[sources, frames])
     gold.submit(force, wait_for=[boxes, context]).result()
 

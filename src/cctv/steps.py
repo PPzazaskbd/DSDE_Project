@@ -1,4 +1,4 @@
-"""The 7 pipeline steps as plain functions (Q20). Prefect wraps these in flows/pipeline.py.
+"""The pipeline steps (Q20, plus taxi_scores from D1) as plain functions. Prefect wraps these in flows/pipeline.py.
 
 Each step is skipped when its output already exists, unless force=True.
 silver_detections resumes per camera, so it always runs and skips finished cameras itself.
@@ -38,6 +38,18 @@ def silver_detections(force=False):
     m.run(config.CAMERAS)
 
 
+def taxi_scores(force=False):
+    """Score boxes with the trained classifier. Training is a manual step: python -m cctv.taxi_classifier train."""
+    from . import taxi_classifier as m
+    model = m.WORK / "runs" / "taxi" / "weights" / "best.pt"
+    if not model.exists():
+        print("skip: no trained classifier; boxes fall back to the colour rule")
+        return
+    if _skip(m.SCORES, force):
+        return
+    m.score()
+
+
 def silver_boxes_enriched(force=False):
     from . import silver_boxes_enriched as m
     m.run()  # cheap, and its inputs (shards, frames, classifier scores) change; always rebuild
@@ -56,7 +68,7 @@ def gold(force=False):
     m.run()
 
 
-ORDER = [bronze_images, bronze_sources, silver_frames, silver_detections,
+ORDER = [bronze_images, bronze_sources, silver_frames, silver_detections, taxi_scores,
          silver_boxes_enriched, silver_context, gold]
 
 
