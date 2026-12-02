@@ -32,6 +32,9 @@ Each row is a decision the user made in the design interview. Open questions are
 | D1b | The user changed D1 on 2 Dec: AI agents pre-label the crops from numbered contact sheets, and the user checks a random sample. GPT-6 Luna was tried first and failed: all 4 agents marked every tile unsure or wrote nothing. The user then chose Gemini 4 Neon. Agreement between the AI labels and the user is reported as label quality. The 48 crops the user labelled by hand are part of that check. |
 | D2 | A passenger car is a box YOLO labels car after merging cross-class duplicates, plus any bus or truck box the classifier calls a taxi. Buses and trucks are otherwise out of the denominator. |
 
+| D3 | The primary taxi share includes static boxes (taxi ranks and parked cars). Excluding them is a sensitivity check. The user decided this on 2 Dec after seeing both results: +2.2 pt including static, +0.5 pt excluding. |
+| D4 | Technical. The taxi share counts only cars at least 14 px on each side, the size range of the classifier's training crops. Smaller cars got few taxi calls (4.6% against 11%), and they are more common at far cameras. The classifier threshold is 0.63, chosen on the validation sites. |
+
 All interview questions were answered on 2 Dec 2026. The audit findings and fixes are in `docs/audit/SUMMARY.md`.
 
 ## Facts checked during the interview

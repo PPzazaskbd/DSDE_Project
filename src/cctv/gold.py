@@ -5,8 +5,8 @@ Tables (data/gold/*.parquet and data/gold/cctv.duckdb):
   camera_hour     camera x date x hour sums over valid frames
   camera_summary  one row per camera: context, band, coverage, taxi share for the thesis definition and variants
   data_quality    frames per camera and invalid reason
-Thesis definition (THESIS.md): taxi share = taxis / eligible cars, summed over a camera's valid daylight dry frames,
-static boxes excluded; each camera weighs the same.
+Thesis definition (THESIS.md): taxi share = classifier taxis / eligible cars, summed over a camera's valid daylight
+dry frames, static boxes included (D3); each camera weighs the same. Variants: static excluded, colour rule, all daylight.
 """
 import duckdb
 import pandas as pd
@@ -85,12 +85,13 @@ def camera_summary(fc: pd.DataFrame) -> pd.DataFrame:
     })
     t = fc[fc.in_thesis].groupby("camera_id")
     d = fc[fc.is_valid & fc.is_daylight].groupby("camera_id")
-    s["cars"] = t.n_cars.sum()
-    s["taxis"] = t.n_taxis.sum()
+    # D3: static boxes (taxi ranks, parked cars) are included in the primary share
+    s["cars"] = t.n_cars_incl_static.sum()
+    s["taxis"] = t.n_taxis_incl_static.sum()
     s["taxi_share"] = share(s.taxis, s.cars)
-    s["taxi_share_incl_static"] = share(t.n_taxis_incl_static.sum(), t.n_cars_incl_static.sum())
-    s["rule_taxi_share"] = share(t.n_rule_taxis.sum(), s.cars)
-    s["rule_taxi_share_incl_red"] = share(t.n_rule_taxis_red.sum(), s.cars)
+    s["taxi_share_excl_static"] = share(t.n_taxis.sum(), t.n_cars.sum())
+    s["rule_taxi_share"] = share(t.n_rule_taxis.sum(), t.n_cars.sum())
+    s["rule_taxi_share_incl_red"] = share(t.n_rule_taxis_red.sum(), t.n_cars.sum())
     s["taxi_share_all_daylight"] = share(d.n_taxis.sum(), d.n_cars.sum())
     s = s.reset_index()
     if CAMERA_CONTEXT.exists():
