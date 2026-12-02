@@ -1,0 +1,1553 @@
+crop_id,label,confidence,note
+c00034,taxi,high,pink with roof sign
+c00053,taxi,high,yellow with roof sign
+c00731,car,high,dark grey car
+c00850,car,medium,nighttime pickup truck
+c00964,taxi,high,green-yellow with roof sign
+c00906,car,high,black pickup truck
+c00713,car,high,white sedan
+c00108,car,medium,blurry dark SUV
+c00507,car,high,silver SUV
+c00709,taxi,high,green-yellow rear partially occluded
+c00675,taxi,high,green-yellow taxi
+c00719,bad,high,blurry cluster no single vehicle
+c00308,car,high,dark red no roof sign
+c00318,car,medium,blurry dark-white car
+c00699,other,medium,flatbed truck occluded by taxi
+c00609,unsure,low,yellow vehicle cut off at edge
+c00751,car,high,blurry silver sedan
+c00284,taxi,high,blurry green-yellow taxi
+c00966,unsure,low,too blurry pink or maroon
+c00958,car,high,dark grey pickup or SUV
+c00679,taxi,high,green-yellow with roof sign
+c00705,taxi,high,pink with roof sign
+c00242,taxi,high,pink-red with roof sign
+c00712,car,high,grey SUV cropped at edge
+c00339,taxi,high,yellow with roof sign
+c00918,taxi,high,green-yellow with roof sign
+c00585,car,medium,blurry white hatchback
+c00347,car,high,grey hatchback or SUV
+c00138,taxi,high,blurry green-yellow taxi
+c00054,taxi,high,green-yellow front view
+c00372,other,high,red box cargo pickup
+c00216,taxi,high,green-yellow under timestamp
+c00403,other,high,container truck
+c00051,taxi,high,yellow with roof sign
+c00465,car,high,red hatchback no sign
+c00812,car,high,dark pickup truck
+c00701,car,high,dark red sedan no sign
+c00945,other,high,yellow DHL delivery van
+c00022,taxi,high,green-yellow with roof sign
+c00899,taxi,high,yellow-orange with roof sign
+c00467,other,high,red bus roof
+c00623,car,medium,dark car cropped at edge
+c00209,taxi,high,green-yellow taxi
+c00478,unsure,low,blurry yellow top with glare
+c00142,other,high,red box cargo pickup
+c00050,taxi,high,green-yellow with roof sign
+c00166,taxi,high,pink with roof sign
+c00984,car,medium,very blurry dark grey car
+c00863,taxi,medium,blurry green-yellow taxi
+c00668,car,high,dark grey sedan
+c00248,taxi,high,pink with roof sign
+c00249,car,high,dark grey SUV
+c00358,taxi,high,green-yellow with roof sign
+c00455,taxi,high,pink with roof sign
+c00430,taxi,high,green-yellow taxi
+c00804,taxi,high,green-yellow rear view
+c00884,taxi,high,green-yellow with roof sign
+c00030,car,high,dark grey car
+c00281,car,high,white car panoramic roof
+c00666,other,high,city bus
+c00951,taxi,high,pink with roof sign
+c00117,car,high,dark red no roof sign
+c00518,car,high,dark red no roof sign
+c00116,taxi,high,yellow with roof sign
+c00509,car,high,white sedan
+c00656,taxi,high,blurry green-yellow taxi
+c00291,taxi,high,yellow with roof sign
+c00027,car,high,silver sedan
+c00381,car,medium,blurry dark car
+c00307,car,medium,pink-red hatchback no roof sign
+c00487,taxi,high,yellow with roof sign
+c00586,car,high,silver car roof at edge
+c00968,car,medium,black Alphard MPV
+c00226,other,high,green covered cargo pickup
+c00268,other,high,white passenger van
+c00956,taxi,high,yellow with roof sign
+c00979,unsure,low,too blurry red or pink
+c00103,car,high,pale yellow hatchback no sign
+c00593,bad,medium,pixelated cluster no clear vehicle
+c00836,taxi,high,pink with roof sign
+c00662,other,high,dark bus with LED sign
+c00227,taxi,high,green with roof sign
+c00867,taxi,medium,pink Corolla Altis roof cropped
+c00301,unsure,low,overexposed blurry white vehicle
+c00275,other,high,red cab-over truck
+c00126,car,high,white car panoramic roof
+c00405,car,high,sky blue hatchback no sign
+c00873,other,medium,blurry motorcycle rider
+c00036,taxi,high,green-yellow with roof sign
+c00139,car,medium,blurry dark car
+c00303,car,high,white sedan
+c00267,other,high,orange-white box truck
+c00533,taxi,high,blurry green-yellow taxi
+c00545,taxi,high,pink with roof sign
+c00212,taxi,high,yellow taxi under timestamp
+c00468,taxi,high,pink with roof sign
+c00588,car,high,silver SUV rear view
+c00475,car,high,white sedan behind wires
+c00875,car,high,dark grey SUV
+c00942,car,high,red SUV no roof sign
+c00599,other,high,red box truck
+c00421,car,high,yellow car black roof no sign
+c00687,other,high,white box truck rear
+c00182,taxi,high,yellow with roof sign
+c00617,car,high,white sedan
+c00332,car,high,white SUV with sunroof
+c00438,other,high,cargo cage pickup with crates
+c00049,taxi,high,green-yellow with roof sign
+c00005,unsure,low,too blurry pink or red
+c00529,taxi,medium,pink-white Altis with roof sign
+c00234,car,high,black hatchback or SUV
+c00486,taxi,high,pink with roof sign
+c00889,car,medium,silver MPV partially occluded
+c00497,taxi,high,green-yellow taxi
+c00883,taxi,high,orange with roof sign
+c00106,car,high,black hatchback
+c00443,car,high,white sedan
+c00488,other,high,red city bus
+c00646,bad,high,traffic cones and roadside structure
+c00012,car,high,silver compact MPV
+c01194,car,high,blurry dark SUV or pickup
+c01093,taxi,high,pink with roof sign
+c01509,taxi,high,green-yellow with roof sign
+c01184,taxi,high,yellow with roof sign
+c01503,car,high,black car
+c01457,taxi,high,pink with roof sign
+c01231,car,high,dark grey car
+c01396,car,high,orange pickup behind street sign
+c01235,taxi,high,green-yellow Innova taxi
+c01420,other,high,white box cargo pickup
+c01270,unsure,low,pink-red sedan roof occluded
+c01180,other,high,white box truck
+c01124,taxi,high,pink-white with roof sign
+c01286,unsure,low,pink-red rear cropped no roof
+c01506,taxi,high,yellow with roof sign
+c01133,car,high,black sedan cropped at edge
+c01371,other,high,silver box cargo pickup
+c01541,taxi,high,green-yellow Innova taxi
+c01263,car,high,dark grey sedan
+c01335,car,high,white hatchback
+c01502,car,high,dark grey SUV
+c01147,car,high,silver sedan
+c01586,unsure,low,blurry orange-red no clear sign
+c01438,car,medium,blurry grey hatchback
+c01023,car,high,white car cropped at edge
+c01331,taxi,high,pink with roof sign
+c01272,car,high,silver MPV
+c01012,car,high,dark red sedan no sign
+c01105,taxi,high,yellow with roof sign
+c01346,taxi,high,green-yellow taxi
+c00992,taxi,high,yellow Altis with roof sign
+c01543,taxi,high,green-yellow taxi
+c01313,taxi,high,green with roof sign
+c01540,taxi,high,green-yellow with roof sign
+c01221,taxi,high,green-yellow taxi
+c01583,car,medium,blurry white SUV or pickup
+c01520,car,high,red car cropped at bottom
+c00994,taxi,medium,pink Corolla Altis roof cropped
+c01572,car,high,blue car no roof sign
+c01050,bad,high,mostly empty road tiny fragment
+c01375,other,high,white box cargo pickup
+c01314,taxi,high,green-yellow Innova with roof sign
+c00996,taxi,high,pink Altis yellow license plate
+c01384,car,high,dark blue-grey hatchback
+c01492,unsure,low,blue car roof blocked by traffic light
+c01066,car,high,white sedan
+c01183,taxi,high,blurry green-yellow taxi
+c01227,car,high,white SUV
+c01294,car,high,silver MPV with motorcycle
+c01001,car,high,white hatchback
+c01515,car,high,dark black car
+c01168,taxi,high,blurry green-yellow taxi
+c01223,other,high,yellow bus behind foliage
+c01202,taxi,high,pink with roof sign
+c01120,taxi,high,blue with roof sign
+c01135,car,high,white car
+c01233,car,high,dark red hatchback no sign
+c00999,taxi,high,yellow with roof sign
+c01593,car,high,blurry white SUV
+c01290,other,high,tall blue-grey truck or bus
+c01302,taxi,high,blurry green-yellow taxi
+c01246,car,high,white hatchback
+c01512,car,high,white sedan
+c01523,bad,high,tiny orange fragment at edge
+c01000,other,medium,blurry cab-over truck
+c01148,other,high,songthaew or mini truck
+c01019,car,high,dark grey SUV overhead
+c01258,bad,high,concrete pillar blocking vehicle
+c01306,unsure,low,too dark and blurry grayscale
+c01056,car,high,dark red SUV no roof sign
+c01451,taxi,high,blue with roof sign
+c01247,other,high,red-cream city bus
+c01060,taxi,high,green-yellow taxi
+c01159,taxi,high,pink with roof sign
+c01546,other,high,yellow construction utility truck
+c01358,car,high,black car cropped at edge
+c01337,car,high,silver car cropped at edge
+c01576,other,high,white box truck
+c01527,car,high,orange-red Yaris hatchback no sign
+c01390,car,high,white open-bed pickup
+c01177,car,high,white car
+c01340,taxi,high,green-yellow with roof sign
+c01203,taxi,high,green-yellow with roof sign
+c01571,taxi,high,pink-red with roof sign
+c01494,taxi,high,green-yellow taxi
+c01529,car,high,silver SUV rear view
+c01188,taxi,high,green-yellow with roof sign
+c01167,bad,high,tiny vehicle fragment at edge
+c00988,car,medium,blurry dark car front
+c00706,taxi,high,green-yellow two-tone sedan
+c00610,taxi,high,yellow with roof sign
+c00809,car,high,dark grey SUV
+c00259,taxi,high,pink with roof sign
+c00627,taxi,high,green-yellow with roof sign
+c00580,taxi,high,yellow with roof sign
+c00991,unsure,low,too blurry to tell
+c00256,other,high,motorcycle with rider
+c00099,taxi,high,clipped roof with TAXI sign
+c00296,car,high,white sedan
+c00094,bad,high,thin edge fragment
+c00026,car,high,dark maroon car no sign
+c00775,taxi,high,blue sedan with taxi markings
+c00046,other,high,silver passenger van
+c00330,taxi,high,pink with roof sign
+c00963,taxi,high,green-yellow with roof sign
+c00732,other,high,dark bus rear
+c00881,other,high,yellow city bus
+c00113,taxi,high,green-yellow with roof sign
+c00384,taxi,high,pink with roof sign
+c00578,taxi,high,yellow with roof sign
+c00473,car,high,grey hatchback or SUV
+c00445,car,high,white car
+c00887,other,high,yellow-orange bus
+c00081,taxi,high,orange with roof sign
+c00336,taxi,high,green-yellow with roof sign
+c00682,car,high,white SUV
+c00893,car,high,grey car front
+c00066,taxi,high,green-yellow two-tone livery
+c00316,other,medium,white van behind foliage
+c00650,car,high,silver sedan
+c00931,taxi,high,green-yellow two-tone sedan
+c00829,taxi,high,green-yellow two-tone livery
+c00409,other,high,rear of flatbed truck
+c00504,car,high,dark grey car
+c00064,taxi,high,green-yellow two-tone sedan
+c00641,other,high,red city bus
+c00264,car,high,bronze SUV
+c00365,car,high,white MPV or SUV
+c00454,car,high,dark red car no sign
+c00489,car,medium,blurry grey car front
+c00020,taxi,high,yellow with roof sign
+c00499,unsure,low,blurry pink-red no clear sign
+c00761,car,high,grey hatchback or SUV
+c00725,taxi,high,green-yellow with roof sign
+c00408,other,medium,tanker truck at frame edge
+c00526,car,high,silver SUV or MPV
+c00200,car,medium,blurry dark grey SUV
+c00562,taxi,high,green-yellow with roof sign
+c00385,taxi,high,green-yellow with roof sign
+c00936,other,high,tuk-tuk
+c00652,taxi,high,blue with roof sign
+c00892,other,medium,blurry dark van
+c00785,taxi,high,pink with roof sign
+c00530,taxi,high,pink with roof sign
+c00314,car,high,silver car
+c00676,taxi,high,pink with roof sign
+c00280,car,medium,blurry silver pickup truck
+c00937,car,high,dark grey SUV rear
+c00747,unsure,low,blurry blue vehicle occluded
+c00353,taxi,high,yellow sedan taxi
+c00635,car,medium,grayscale MPV no roof sign
+c00207,car,medium,clipped silver car roof
+c00379,other,high,pickup with covered canopy
+c00755,taxi,high,blue sedan with roof sign
+c00412,car,high,white hatchback
+c00782,car,high,white pickup truck
+c00023,car,high,dark red Mazda no sign
+c00340,taxi,high,pink with roof sign
+c00685,car,medium,clipped dark red car
+c00793,car,high,silver sedan
+c00198,taxi,medium,yellow Corolla Altis taxi
+c00527,car,high,white car top view
+c00780,unsure,low,mostly occluded by foliage
+c00241,bad,high,red backpack on crosswalk
+c00342,other,high,blue bus rear
+c00549,car,high,red hatchback no roof sign
+c00386,other,high,cargo truck
+c00842,other,high,white truck cab
+c00206,other,high,white box truck
+c00295,taxi,high,green-yellow with roof sign
+c00757,taxi,high,green-yellow with roof sign
+c00073,other,high,white box truck
+c00733,other,medium,blurry white van front
+c00104,car,high,black car in traffic
+c00677,car,high,yellow Honda no roof sign
+c00801,taxi,medium,pink Corolla Altis rear
+c00944,taxi,high,green-yellow with roof sign
+c00016,other,high,cement mixer truck
+c00439,taxi,high,pink with roof sign
+c00091,car,high,silver sedan
+c00088,car,high,silver car top view
+c00450,taxi,high,green-yellow with roof sign
+c00102,unsure,low,blurry yellow car no clear sign
+c00238,other,high,white passenger van
+c00738,taxi,high,Corolla Altis yellow taxi plate
+c00726,taxi,high,green-yellow with roof sign
+c00190,car,high,silver sedan
+c00930,taxi,high,pink with taxi door text
+c00832,taxi,high,pink with roof sign
+c00282,car,high,dark grey car
+c00029,car,high,white car in traffic
+c00169,car,high,black SUV rear
+c00180,taxi,high,green-yellow two-tone livery
+c00100,other,high,red city bus
+c00197,taxi,high,pink sedan with taxi markings
+c00495,bad,medium,clipped roof fragment under text
+c00721,taxi,high,pink with roof sign
+c00647,taxi,high,blue with roof sign
+c00960,taxi,high,pink with roof sign
+c00917,car,high,yellow hatchback black roof
+c00710,car,high,red hatchback white plate
+c00373,taxi,high,pink with roof sign
+c00678,taxi,high,green-yellow with roof sign
+c00870,unsure,low,blurry red-pink sedan no clear sign
+c00648,car,medium,black passenger MPV
+c00797,car,high,dark grey SUV
+c00847,car,medium,blurry dark car
+c00460,car,high,white car front
+c01491,other,high,red tuk-tuk
+c01538,taxi,high,pink with roof sign
+c01091,car,medium,grey car behind bush
+c01201,taxi,high,green-yellow with roof sign
+c01134,car,high,grey SUV
+c01378,taxi,high,pink Corolla Altis rear
+c01248,taxi,high,pink with roof sign
+c01575,taxi,medium,blurry yellow-green taxi
+c01205,taxi,high,green with roof sign
+c01062,taxi,high,pink with roof sign
+c01126,taxi,high,green-yellow with roof sign
+c01276,unsure,low,blurry monochrome night vehicle
+c01052,car,medium,blurry silver SUV or pickup
+c01356,taxi,high,green-yellow with roof sign
+c01045,taxi,high,green-yellow with roof sign
+c01319,taxi,high,yellow Corolla Altis taxi
+c01338,other,high,white tour bus
+c01548,car,high,white hatchback
+c01397,unsure,low,very blurry red car
+c01212,car,high,white car behind rider
+c01192,car,high,blurry white sedan
+c01328,taxi,high,pink with roof sign
+c01005,car,medium,white car behind motorcycles
+c01500,car,high,dark teal car no sign
+c01537,taxi,high,yellow with roof sign
+c01250,other,high,red bus roof
+c01072,taxi,medium,sky-blue Corolla Altis taxi
+c01499,car,high,blurry silver sedan rear
+c01018,car,high,black sedan rear
+c01387,other,high,motorcycle with rider
+c01208,car,high,white MPV front
+c01382,taxi,high,yellow Altis with yellow plate
+c01483,other,high,white van
+c01322,car,medium,blurry white SUV or MPV
+c01049,car,medium,black MPV or SUV rear
+c01517,car,high,silver sedan rear
+c01100,car,high,white car front
+c01265,taxi,high,green-yellow two-tone livery
+c01139,taxi,high,pink with roof sign
+c01220,car,high,dark red sedan no sign
+c01006,car,high,black hatchback or SUV
+c01166,other,high,songthaew rear
+c01078,unsure,low,very blurry blue sedan
+c01106,car,high,red compact hatchback no sign
+c01157,taxi,high,green-yellow with roof sign
+c01519,car,high,black sedan rear
+c01359,car,high,black sedan
+c01051,car,medium,blurry silver car front
+c01441,taxi,medium,blurry pink Corolla Altis
+c01145,car,high,white car in traffic
+c01040,taxi,high,yellow Altis yellow plate
+c01200,taxi,high,yellow with roof sign
+c01437,car,high,blurry white car rear
+c01279,car,high,white SUV
+c00993,taxi,high,green-yellow two-tone livery
+c01419,car,high,blurry dark grey car
+c01333,car,high,clipped white car
+c01261,car,high,dark grey sedan
+c01257,car,high,black car
+c01536,other,high,red city bus
+c01455,car,high,black hatchback
+c01465,taxi,high,green-yellow two-tone livery
+c01360,unsure,low,clipped blurry yellow rear
+c01087,car,high,white car top view
+c01570,unsure,low,gold-yellow car unclear roof
+c01344,other,medium,blurry white truck with blue top
+c01034,other,high,songthaew rear
+c01353,car,high,blurry dark grey car
+c01554,taxi,high,green-yellow two-tone livery
+c01591,taxi,high,yellow with roof sign
+c01108,car,medium,blurry dark red sedan no sign
+c01416,taxi,medium,blurry green-yellow two-tone
+c00328,car,medium,red car no roof sign
+c00707,taxi,high,green livery with door emblem
+c00237,car,high,white passenger car
+c00063,taxi,high,green-yellow livery with roof sign
+c00630,car,high,dark maroon car no sign
+c00544,taxi,high,yellow-orange livery with roof sign
+c00771,taxi,high,pink livery with roof sign
+c00500,taxi,high,green-yellow livery with roof sign
+c00148,taxi,high,yellow livery with roof sign
+c00140,unsure,low,too blurry to identify
+c00813,other,high,silver commuter van
+c00933,taxi,high,yellow livery with roof sign
+c00910,other,medium,blurry white van
+c00742,bad,high,cropped blue corner fragment
+c00171,car,high,white car roof no sign
+c00929,taxi,high,pink livery with roof sign
+c00270,car,high,white passenger car no sign
+c00110,taxi,high,green-yellow livery with roof sign
+c00164,taxi,high,green-yellow livery with roof sign
+c00244,unsure,low,yellow car text overlay no sign
+c00619,car,high,white crossover SUV
+c00777,taxi,high,green-yellow livery with roof sign
+c00009,car,high,dark grey SUV no sign
+c00886,taxi,high,green-yellow livery with roof sign
+c00261,other,medium,blue bus or truck top
+c00838,taxi,high,pink Altis with window sticker
+c00760,car,high,silver hatchback rear view
+c00879,taxi,high,green-yellow livery with roof sign
+c00564,taxi,high,orange livery with roof sign
+c00669,car,medium,blurry silver car no sign
+c00815,car,high,white hatchback side view
+c00188,car,high,dark SUV rear view
+c00251,car,high,white SUV rear view
+c00071,taxi,high,green-yellow livery with roof sign
+c00420,taxi,high,green-yellow taxi blurry
+c00916,other,high,green light cargo truck
+c00334,taxi,high,blue livery with roof sign
+c00831,car,high,silver SUV
+c00344,car,high,silver sedan
+c00616,taxi,high,pink livery with roof sign
+c00921,taxi,high,yellow livery with roof sign
+c00769,taxi,high,green-yellow livery front view
+c00367,car,high,white SUV rear view
+c00551,taxi,high,green-yellow livery with roof sign
+c00858,other,high,red-cream city bus
+c00442,car,high,blurry dark grey car
+c00802,taxi,high,green-yellow livery with roof sign
+c00431,taxi,high,green-yellow livery front view
+c00154,car,high,white car no roof sign
+c00862,car,high,white sedan rear view
+c00547,unsure,low,blurry pink car no clear sign
+c00718,car,medium,blurry white car front view
+c00952,car,high,dark grey private pickup
+c00776,car,high,black hatchback or MPV
+c00322,taxi,high,yellow livery with roof sign
+c00644,other,high,yellow cab-over cargo truck
+c00592,taxi,high,orange livery with roof sign
+c00768,car,high,dark red sedan no sign
+c00723,taxi,high,pink livery with roof sign
+c00262,taxi,high,green-yellow livery with roof sign
+c00457,unsure,low,overexposed white vehicle blob
+c00082,taxi,high,pink Altis with yellow plate
+c00557,car,high,white sedan no sign
+c00407,other,high,red cargo box truck
+c00452,car,high,red pickup no roof sign
+c00464,other,high,red-cream city bus
+c00953,bad,high,black post or bin not vehicle
+c00541,car,high,white sedan no sign
+c00038,other,high,red-cream city bus
+c00417,taxi,medium,yellow sedan with faint roof sign
+c00163,taxi,high,green-yellow livery with roof sign
+c00333,taxi,high,green-yellow livery with roof sign
+c00856,taxi,high,green-yellow livery hazy
+c00246,car,high,dark blue hatchback no sign
+c00702,car,medium,white pickup with dark bed
+c00157,taxi,high,green-yellow livery with roof sign
+c00479,car,high,white car no taxi livery
+c00645,taxi,high,green-yellow livery with roof sign
+c00828,car,medium,white pickup with canopy
+c00807,taxi,high,pink livery with roof sign
+c00018,unsure,low,red-pink and white MPV unclear sign
+c00694,taxi,high,green-yellow livery with roof sign
+c00121,car,high,black car top view
+c00819,car,high,blue hatchback no sign
+c00693,bad,medium,traffic gantry and cropped bus
+c00274,car,high,dark red sedan no sign
+c00433,taxi,high,green-yellow livery with roof sign
+c00880,taxi,high,green-yellow livery with roof sign
+c00311,taxi,high,green-yellow taxi blurry
+c00746,car,high,white passenger car
+c00818,taxi,high,green-yellow livery side view
+c00546,other,high,red-cream city bus
+c00181,other,high,city bus with LED display
+c00184,car,high,blurry grey sedan
+c00406,car,high,red hatchback white plate no sign
+c00606,car,high,white compact EV hatchback
+c00413,taxi,high,pink-red Altis with roof sign
+c00131,taxi,high,green-yellow livery front view
+c00039,taxi,high,pink livery with roof sign
+c00434,taxi,high,green-yellow livery with roof sign
+c00215,taxi,high,green-yellow livery with roof sign
+c00555,taxi,high,yellow livery with roof sign
+c00566,car,high,red Swift hatchback no sign
+c00762,taxi,high,green-yellow livery with roof sign
+c00474,car,high,white SUV side view
+c00456,car,high,silver sedan no sign
+c00811,other,medium,silver van front view
+c00260,unsure,low,blurry pink car no clear sign
+c00816,taxi,high,pink livery with roof sign
+c00035,taxi,high,pink livery with roof sign
+c00827,car,high,dark red car black roof no sign
+c00309,taxi,high,pink Altis taxi front view
+c00276,car,high,black car top view
+c00636,car,high,blurry silver sedan rear view
+c00654,car,high,white sedan rear view
+c00622,car,high,blurry white SUV
+c00835,taxi,high,yellow roof with TAXI sign
+c00844,car,high,blurry dark car front view
+c00393,other,high,blue city bus
+c00926,unsure,low,blurry dark boxy vehicle
+c00995,taxi,high,blue Altis with yellow plate
+c01556,other,high,red-cream city bus
+c01439,other,medium,hazy boxy van or tuk-tuk
+c01044,taxi,medium,yellow Altis sedan blurry
+c01285,taxi,high,green-yellow livery with roof sign
+c01236,taxi,high,pink livery with roof sign
+c01042,taxi,high,green-yellow livery with roof sign
+c01545,car,high,white SUV no roof sign
+c01399,car,high,silver sedan behind street sign
+c01415,taxi,high,green-yellow livery with roof sign
+c01101,car,high,white sedan no sign
+c01234,unsure,low,blurry blue car unclear livery
+c01138,taxi,medium,pink Altis rear view
+c01022,other,high,white city minibus
+c01564,unsure,low,very dark blurry vehicle
+c01164,car,high,white sedan partly occluded
+c01581,car,medium,silver pickup with side stripes
+c01014,taxi,high,green-yellow livery with roof sign
+c01351,taxi,high,green-yellow livery blurry
+c01179,other,high,silver commuter van
+c01410,taxi,high,green-yellow livery blurry
+c01043,taxi,high,yellow roof with roof sign
+c01171,other,high,cargo box truck
+c01311,car,high,dark car front view
+c01513,car,high,black SUV rear view
+c01156,taxi,high,green-yellow livery with roof sign
+c01033,car,medium,hazy grey SUV
+c01321,other,high,dark blue city bus
+c01071,car,high,maroon hatchback white plate no sign
+c01352,car,high,black car partial front view
+c01020,car,high,silver MPV front view
+c01273,car,medium,cropped dark pickup rear
+c01292,car,high,white SUV rear view
+c01518,car,high,silver SUV side view
+c01590,taxi,high,green-yellow taxi blurry
+c01076,taxi,high,pink livery with roof sign
+c01054,taxi,high,green-yellow livery with roof sign
+c01579,other,medium,white van or minibus behind barrier
+c01128,car,high,white EV sedan no sign
+c01103,car,high,blurry grey car front view
+c01186,other,high,orange city bus top view
+c01372,car,high,blurry black SUV rear view
+c01035,car,high,dark car top view
+c01367,taxi,high,green-yellow livery side view
+c01121,taxi,medium,yellow Altis with faint roof sign
+c01534,taxi,high,green-yellow livery with roof sign
+c01210,taxi,high,pink livery with roof sign
+c01088,taxi,high,yellow livery with roof sign
+c01037,car,high,dark car rear view white plate
+c01153,taxi,high,green-yellow livery with roof sign
+c01522,taxi,high,green-yellow roof with TAXI sign
+c01109,car,high,red pickup no roof sign
+c01280,other,high,commercial cargo-cage truck
+c01069,car,high,blurry dark grey SUV
+c01526,other,high,blue cargo box truck
+c01381,taxi,high,pink-white taxi with roof sign
+c01559,other,high,red-cream city bus
+c01404,other,medium,blurry white small truck or van
+c01055,other,high,white commuter van
+c01330,taxi,high,pink Altis with roof sign
+c01307,car,high,white pickup behind fence
+c01291,other,high,white delivery box truck
+c01391,bad,high,cropped bottom sliver only
+c01222,car,high,red-pink hatchback no roof sign
+c01289,car,high,silver SUV rear view
+c01178,other,high,brown cargo box truck
+c01472,other,high,orange city bus
+c01191,taxi,high,orange livery with roof sign
+c01412,taxi,high,yellow livery with roof sign
+c01357,car,high,white SUV rear view
+c01479,unsure,low,too blurry blue car
+c01388,car,high,dark blue hatchback no sign
+c00980,bad,high,road sign
+c00990,taxi,medium,yellow taxi blurry
+c00057,car,high,grey MPV/SUV
+c00553,other,medium,white van
+c00299,car,high,grey sedan
+c00542,car,high,silver pickup
+c00228,taxi,high,green-yellow roof sign
+c00868,taxi,high,green-yellow roof sign
+c00418,taxi,high,pink roof sign
+c00796,other,medium,motorcycle close-up
+c00297,other,high,tuk-tuk
+c00061,other,high,black van
+c00805,taxi,high,yellow roof sign
+c00837,unsure,low,blurry gold or yellow
+c00736,taxi,high,green-yellow roof sign
+c00360,car,high,silver hatchback
+c00923,car,high,white SUV
+c00649,car,high,white sedan
+c00253,car,high,silver SUV
+c00890,other,high,orange bus
+c00109,car,medium,grey car partial
+c00232,car,high,white SUV
+c00472,car,high,dark red SUV
+c00946,taxi,high,green-yellow roof sign
+c00671,other,high,white van
+c00740,taxi,high,pink Altis yellow plate
+c00326,taxi,high,orange-red Altis roof sign
+c00471,other,high,orange van
+c00422,taxi,high,pink roof sign
+c00218,other,high,box truck rear
+c00239,unsure,low,unclear red-grey vehicle
+c00515,taxi,high,yellow roof sign
+c00754,taxi,high,pink roof sign
+c00192,taxi,high,green-yellow roof sign
+c00466,other,high,red bus
+c00191,car,medium,white pickup blurry
+c00396,car,high,white sedan
+c00355,taxi,high,green-yellow taxi
+c00132,taxi,medium,yellow sedan blurry
+c00351,bad,high,roadside box structure
+c00252,taxi,high,yellow taxi
+c00773,other,high,yellow tanker truck
+c00263,other,high,red-white small truck
+c00070,unsure,low,yellow no roof sign
+c00272,taxi,high,pink roof sign
+c00498,car,high,dark red car
+c00327,unsure,low,orange-red cropped no roof
+c00115,taxi,high,green-yellow roof sign
+c00010,car,high,white pickup
+c00556,other,high,white van
+c00470,other,high,blue van
+c00319,other,high,red-cream bus
+c00032,taxi,high,green-yellow roof sign
+c00565,taxi,high,yellow taxi roof sign
+c00864,taxi,high,green-yellow taxi
+c00672,unsure,low,red-white SUV unclear
+c00382,other,high,orange bus
+c00595,taxi,high,green-yellow roof sign
+c00632,car,high,white crossover SUV
+c00888,car,medium,dark red sedan dark
+c00896,other,medium,red-cream bus taxi adjacent
+c00378,other,high,white cargo box truck
+c00089,car,high,black sedan
+c00213,taxi,high,green-yellow roof sign
+c00825,car,high,dark grey hatchback
+c00133,unsure,low,too blurry yellow car
+c00346,car,medium,white car blurry
+c00007,car,high,dark red hatchback
+c00695,other,high,red bus top view
+c00320,taxi,high,green-yellow roof sign
+c00770,unsure,low,yellow hood roof cropped
+c00187,car,high,dark grey car
+c00692,taxi,high,green-yellow taxi blurry
+c00520,car,high,white sedan/SUV
+c00380,car,high,dark grey SUV
+c00410,other,high,orange bus
+c00634,car,high,white SUV
+c00369,taxi,high,green-yellow roof sign
+c00861,unsure,low,heavy motion blur
+c00876,bad,high,blurry clipped fragments
+c00903,taxi,high,green-yellow roof sign
+c00078,other,high,red-cream bus
+c00573,bad,medium,tarped street stall
+c00637,taxi,high,green-yellow taxi
+c00607,other,medium,commercial cargo pickup
+c00781,car,high,grey pickup/SUV blurry
+c00972,car,high,white SUV/MPV
+c00814,taxi,high,pink roof sign door text
+c00907,car,high,white hatchback
+c00416,taxi,high,green-yellow roof sign
+c00975,taxi,high,green-yellow roof sign
+c00561,taxi,high,green-yellow roof sign
+c00067,taxi,high,green-yellow partial
+c00536,car,high,white sedan
+c00077,car,high,silver sedan
+c00105,other,high,grey bus front
+c00107,car,high,white sedan blurry
+c00932,taxi,high,pink roof sign yellow plate
+c00524,car,high,white sedan
+c00784,taxi,high,pink taxi side logo partial
+c00047,car,high,grey Mini red roof
+c00203,car,high,silver MPV
+c00914,car,high,pink pickup with canopy
+c00631,other,high,red bus top view
+c00021,unsure,low,blurry pink-red no sign
+c00402,unsure,low,very blurry red-pink front
+c00083,taxi,high,green taxi roof sign
+c00130,taxi,high,green-yellow roof sign
+c00415,car,high,grey sedan
+c00970,other,high,city bus
+c00841,car,high,dark grey SUV
+c00741,taxi,high,green-yellow taxi
+c00697,car,high,silver sedan
+c00286,car,medium,white hatchback blurry
+c00123,car,high,silver pickup
+c00033,taxi,high,green-yellow roof sign
+c00962,taxi,high,pink roof sign partial
+c00516,car,high,red-orange SUV black roof
+c00019,taxi,high,green-yellow roof sign
+c00915,taxi,high,green-yellow taxi
+c01209,car,high,white SUV/pickup
+c01555,unsure,low,blurry pink-red car
+c01090,taxi,high,blue taxi roof sign
+c01417,car,high,dark grey SUV
+c01425,unsure,low,very blurry red rear
+c01369,other,high,box truck rear
+c01434,other,high,tuk-tuk
+c01269,taxi,high,pink roof sign partial
+c01376,unsure,low,yellow car roof cropped
+c01501,car,high,dark grey car blurry
+c01422,car,high,silver car blurry
+c01277,bad,high,motorcycles overlapping silver car
+c01089,unsure,low,very blurry dark blue vehicle
+c01577,taxi,high,green-yellow taxi
+c01300,taxi,high,green-yellow taxi
+c01185,taxi,high,green-yellow taxi
+c01551,car,high,black car
+c01047,taxi,high,green-yellow roof sign
+c01447,taxi,high,pink roof sign
+c01456,car,high,red SUV
+c01414,other,high,white pickup red cargo box
+c01336,other,medium,black van Alphard
+c01228,car,high,white pickup
+c01498,taxi,high,green-yellow roof sign blurry
+c01116,other,medium,bus rear
+c01562,unsure,low,very blurry unclear vehicle
+c01218,car,high,red hatchback
+c01169,taxi,high,yellow roof sign
+c01402,car,medium,red hatchback partial
+c01574,other,high,container truck trailer
+c01561,car,high,dark grey hatchback
+c01095,taxi,high,green-yellow roof sign
+c01073,taxi,medium,pink Altis partial
+c01334,car,high,dark grey sedan
+c01433,car,high,silver hatchback blurry
+c01256,car,high,silver hatchback
+c01298,other,high,red loaded truck
+c01219,taxi,high,pink roof sign door open
+c01267,taxi,high,green-yellow roof sign
+c01563,other,high,blue city bus
+c01255,taxi,high,yellow roof sign
+c01459,other,high,blue cargo box pickup
+c01245,car,high,white SUV
+c01163,car,high,silver car blurry
+c01229,car,high,silver hatchback occluded
+c01552,taxi,high,green-yellow partial
+c01131,car,high,white hatchback
+c01295,car,high,silver SUV blurry
+c01113,other,high,white van
+c01573,other,high,green truck front
+c01239,other,high,yellow box truck rear
+c01299,other,high,red loaded truck
+c01569,unsure,low,pink-red wrapped no visible sign
+c01488,unsure,low,very blurry maroon/pink car
+c01355,car,high,white sedan
+c01150,car,high,white sedan
+c01077,bad,medium,green sign or box fragment
+c01461,taxi,high,pink roof sign partial
+c01217,unsure,low,very blurry pink-red car
+c01368,car,high,white SUV
+c01254,taxi,high,green-yellow roof sign
+c01323,other,high,white van
+c01225,other,high,red-cream bus
+c01068,car,high,white sedan
+c01467,car,high,pale yellow hatchback no sign
+c01525,other,high,blue box truck
+c01141,taxi,high,green-yellow roof sign
+c01079,bad,high,traffic countdown sign
+c01449,car,medium,black car motorcycles nearby
+c01413,taxi,high,yellow roof sign
+c01599,car,high,white car blurry
+c01174,unsure,low,very blurry blue car
+c00795,car,high,grey pickup with canopy
+c00598,car,high,white sedan glass roof
+c00395,car,high,dark grey private car
+c00523,car,medium,dark car partially occluded
+c00651,car,medium,black SUV or MPV
+c00482,taxi,high,green-yellow livery partial
+c00397,car,high,white hatchback
+c00128,taxi,high,green and yellow taxi
+c00798,taxi,high,green and yellow taxi
+c00582,taxi,high,green and yellow taxi
+c00756,car,high,dark red hatchback
+c00663,taxi,high,green and yellow taxi
+c00860,other,medium,hazy bus
+c00947,taxi,high,green and yellow taxi
+c00720,taxi,high,pink taxi with sign
+c00989,car,high,grey private car
+c00885,taxi,high,green and yellow taxi
+c00728,car,high,white SUV
+c00492,other,high,tuk-tuk
+c00134,taxi,medium,blurry green-yellow taxi
+c00222,taxi,high,green and yellow taxi
+c00159,car,high,white pickup or car
+c00974,car,high,grey pickup truck
+c00626,car,high,dark red hatchback
+c00323,taxi,high,orange taxi with roof sign
+c00954,other,high,white box truck
+c00657,taxi,high,yellow taxi with roof sign
+c00978,taxi,high,green and yellow taxi
+c00399,car,high,dark grey SUV or pickup
+c00614,taxi,high,yellow taxi roof sign visible
+c00766,car,high,dark sedan side view
+c00552,car,high,white private coupe
+c00437,taxi,high,green and yellow taxi
+c00618,car,high,dark grey private sedan
+c00971,car,high,black private car
+c00603,other,high,motorcycle
+c00278,unsure,medium,pink-red sedan cables hide roof
+c00778,car,high,black sedan
+c00642,taxi,high,green and yellow taxi
+c00002,other,high,red songthaew
+c00229,taxi,medium,blurry pink taxi
+c00411,car,high,silver-grey private car
+c00901,taxi,high,green and yellow taxi
+c00846,unsure,low,greyscale blurry vehicle
+c00199,taxi,high,yellow taxi with roof sign
+c00848,taxi,high,green and yellow taxi
+c00508,car,high,grey pickup truck
+c00065,taxi,high,green and yellow taxi
+c00304,unsure,low,blurry yellow car behind foliage
+c00031,car,high,white private car
+c00601,car,high,white SUV
+c00240,taxi,high,green and yellow taxi
+c00716,bad,high,gap between two vehicles
+c00174,other,medium,white passenger van
+c00245,taxi,high,green and yellow taxi
+c00056,other,medium,work truck carrying scaffolding
+c00739,taxi,medium,orange Altis taxi livery
+c00145,taxi,high,pink taxi with roof sign
+c00090,car,high,dark grey pickup truck
+c00392,other,high,Bangkok bus
+c00310,taxi,high,yellow taxi with roof sign
+c00359,taxi,high,blue taxi with roof sign
+c00093,other,medium,red-canopy tuk-tuk or utility vehicle
+c00681,other,high,white van
+c00840,other,medium,white van rear view
+c00376,other,high,white van
+c00243,taxi,high,orange taxi with roof sign
+c00808,bad,high,tiny corner fragment of car
+c00087,taxi,high,yellow taxi with roof sign
+c00214,taxi,high,green and yellow taxi
+c00961,taxi,high,green-yellow Innova taxi
+c00173,other,high,white box truck
+c00986,bad,medium,blurry pedestrian and fragment
+c00767,car,high,silver sedan
+c00638,other,medium,white passenger van
+c00559,car,medium,white SUV or MPV
+c00748,bad,high,unrecognisable blurry smudge
+c00690,other,high,red bus roof
+c00938,car,high,silver private sedan
+c00920,car,medium,grey pickup with cargo rack
+c00853,other,high,rear of red bus
+c00765,car,medium,white pickup with canopy
+c00490,car,high,dark private car
+c00977,taxi,high,blurry green-yellow taxi
+c00878,car,medium,hazy dark SUV or car
+c00605,other,high,heavy truck front
+c00363,car,high,dark grey private car
+c00069,other,high,Bangkok bus
+c00548,other,high,pink bus
+c00160,car,high,dark maroon hatchback
+c00011,car,high,white SUV with black roof
+c00144,taxi,high,yellow Altis taxi
+c00517,car,high,red SUV with black roof
+c00427,bad,high,roadside billboard sign
+c00639,car,high,dark maroon private car
+c00176,taxi,high,green and yellow taxi
+c00219,car,high,white pickup truck
+c00891,car,high,grey pickup with cage
+c00987,other,medium,black passenger van under roof
+c00481,car,high,dark red SUV
+c00356,taxi,high,yellow taxi with roof sign
+c00661,taxi,high,blurry green-yellow taxi
+c00224,taxi,high,pink Altis taxi
+c00759,taxi,high,green and yellow taxi
+c00092,taxi,high,green and yellow taxi
+c00151,car,medium,red sedan no roof sign
+c00969,car,high,white private car
+c00317,car,high,dark grey hatchback
+c00448,taxi,high,pink-red taxi with roof sign
+c00803,unsure,medium,pink sedan no sign visible
+c00745,car,medium,blurry white pickup or SUV
+c00522,car,high,grey private car
+c00279,other,high,red cargo truck
+c00583,unsure,medium,pale yellow sedan no roof sign
+c00764,other,high,box cargo truck
+c00604,car,high,white SUV
+c00349,car,high,black private sedan
+c00927,other,high,white commuter van
+c00374,taxi,high,pink taxi with sign and lettering
+c00400,car,medium,partial blue-grey SUV at edge
+c01374,car,high,silver SUV
+c01403,car,medium,white SUV with car behind
+c01347,unsure,low,blurry red-pink car behind foliage
+c01325,bad,high,tiny wheel-fender fragment
+c01565,other,high,dark tuk-tuk
+c01038,other,medium,dark tuk-tuk or small truck
+c01240,car,high,dark grey sedan
+c01213,car,high,grey private car
+c01496,other,medium,blue bus behind traffic sign
+c01578,other,high,motorcycle with rider
+c01312,taxi,high,yellow taxi with roof sign
+c01074,taxi,high,green and yellow taxi
+c01264,other,high,red truck or songthaew
+c01015,car,high,red hatchback no roof sign
+c01549,car,high,black private car
+c01497,car,high,white private sedan
+c01320,car,high,silver private sedan
+c01592,car,high,blurry silver private car
+c01030,taxi,medium,sky-blue Altis taxi livery
+c01532,car,high,white pickup truck
+c01002,other,high,orange Bangkok bus
+c01450,car,medium,blurry white MPV
+c01024,car,high,dark red hatchback
+c01329,other,high,small cargo truck
+c01259,other,medium,silver passenger van
+c01535,other,high,motorcycle with rider
+c01361,taxi,high,pink taxi with roof sign
+c01204,taxi,high,pink taxi with roof sign
+c01190,taxi,high,pink taxi with roof sign
+c01597,car,high,white private car
+c01007,car,high,brown pickup truck
+c01155,taxi,high,yellow taxi with roof sign
+c01521,taxi,high,green taxi roof sign visible
+c01524,other,high,blue cargo truck
+c01400,car,high,silver sedan
+c01029,taxi,medium,pink Altis taxi livery
+c01507,taxi,high,green and yellow taxi
+c01198,car,high,silver private car
+c01287,taxi,high,yellow taxi with roof sign
+c01429,taxi,high,yellow taxi with roof sign
+c01065,other,high,city bus
+c01380,unsure,low,motion-blurred maroon-pink car
+c01096,taxi,high,pink taxi with roof sign
+c01596,other,high,box cargo truck
+c01008,other,high,red bus
+c01083,car,high,white private sedan
+c01080,unsure,low,extremely blurry foggy vehicle
+c01484,car,medium,blurry dark car behind sign
+c01468,car,high,white private sedan
+c01505,taxi,high,green and yellow taxi
+c01097,car,medium,blurry dark car behind pole
+c01324,bad,medium,partial dark vehicle corner at edge
+c01430,taxi,high,green and yellow taxi
+c01041,taxi,high,yellow Altis taxi
+c01327,unsure,low,very blurry pink-red car
+c00997,unsure,low,partial yellow-beige car cut off
+c01009,taxi,high,yellow taxi with roof sign
+c01226,unsure,low,extremely blurry dark vehicle
+c01478,other,high,blue city bus
+c01531,car,medium,blurry silver-white car
+c01489,taxi,high,pink taxi with roof sign
+c01364,other,high,blue city bus
+c01102,other,medium,dark cab-over van or truck
+c01098,car,high,white private car
+c01435,car,high,silver SUV
+c01480,other,high,city bus
+c01004,other,medium,rear of box truck
+c01182,other,high,flatbed crane truck
+c01274,unsure,low,very blurry pink-red car
+c01021,other,high,white box-bed delivery truck
+c01161,car,high,dark grey private car
+c01172,other,high,heavy flatbed truck
+c00558,car,high,dark grey car
+c00048,taxi,high,green-yellow with roof sign
+c00074,car,medium,blurry silver car
+c00948,taxi,high,green-yellow with roof sign
+c00503,taxi,high,green-yellow with roof sign
+c00493,car,high,white private car
+c00435,taxi,high,green-yellow with roof sign
+c00789,other,high,blue bus
+c00491,other,high,green garbage truck
+c00834,taxi,high,pink with roof sign
+c00480,taxi,high,pink with roof sign
+c00653,car,high,white sedan
+c00902,taxi,high,pink with roof sign
+c00934,bad,medium,cropped yellow roof fragment
+c00097,taxi,high,orange sedan with roof sign
+c00277,unsure,low,cropped red car under timestamp
+c00799,bad,high,tiny bumper fragment
+c00928,taxi,high,red-pink with roof sign
+c00127,car,high,silver car
+c00459,car,high,white car
+c00900,unsure,low,blurry maroon-pink car occluded
+c00973,other,high,white van
+c00357,taxi,high,green-yellow with roof sign
+c00362,car,medium,blurry dark car
+c00453,taxi,high,pink with roof sign
+c00040,car,high,silver car
+c00735,taxi,medium,blurry yellow sedan with sign
+c00852,unsure,low,partial yellow car roof hidden
+c00872,car,medium,white EV crossover
+c00941,taxi,high,green-yellow with roof sign
+c00505,other,low,motorcycle or saleng under wires
+c00273,taxi,high,orange sedan with roof sign
+c00724,taxi,high,orange sedan with roof sign
+c00621,car,high,white car
+c00843,car,high,black car
+c00750,other,high,white van
+c00177,taxi,high,green-yellow with roof sign
+c00300,car,high,silver car
+c00037,taxi,high,green-yellow with roof sign
+c00874,unsure,low,too blurry to identify
+c00202,car,high,dark red car no sign
+c00236,car,high,silver car
+c00149,taxi,high,yellow with roof sign
+c00217,car,high,white hatchback
+c00667,car,medium,blurry white car
+c00826,other,high,blue truck
+c00540,car,high,white sedan
+c00602,car,high,dark grey sedan
+c00425,car,medium,blurry silver car
+c00871,taxi,high,green-yellow with roof sign
+c00118,taxi,high,green-yellow with roof sign
+c00119,taxi,high,green-yellow with roof sign
+c00625,taxi,high,yellow Altis yellow plate
+c00000,taxi,high,yellow with roof sign
+c00394,other,high,blue bus
+c00401,taxi,high,green-yellow with roof sign
+c00404,taxi,high,green-yellow with roof sign
+c00660,taxi,high,green-yellow with roof sign
+c00758,other,high,red box truck
+c00162,taxi,high,yellow with roof sign
+c00114,taxi,high,green-yellow with roof sign
+c00150,unsure,low,yellow MPV or van roof obscured
+c00577,taxi,high,green-yellow with roof sign
+c00569,bad,medium,structure or partial cargo bed
+c00715,other,high,box delivery truck
+c00368,taxi,high,pink Altis with side stripe
+c00543,car,high,dark grey car
+c00477,car,high,grey SUV
+c00532,taxi,high,blurry green-yellow taxi
+c00967,taxi,high,green-yellow Innova with roof sign
+c00894,other,high,orange bus
+c00939,car,high,red hatchback no sign
+c00440,taxi,high,green-yellow with roof sign
+c00521,car,medium,white car rear
+c00854,taxi,high,green-yellow with roof sign
+c00924,unsure,low,blurry dark overlapping cars
+c00688,taxi,high,yellow with roof sign
+c00231,taxi,high,yellow with roof sign
+c00210,taxi,high,green-yellow with roof sign
+c00640,other,high,blue-white bus
+c00143,bad,high,empty blurry road or shadow
+c00753,car,high,dark red SUV no sign
+c00519,taxi,high,yellow with roof sign
+c00983,other,medium,red covered truck or songthaew
+c00298,car,medium,dark grey car partial
+c00428,car,high,dark grey SUV
+c00612,other,high,bus rear view
+c00911,other,medium,covered pickup or songthaew
+c00985,bad,high,cropped roof fragment
+c00008,taxi,high,green-yellow taxi
+c00156,taxi,high,yellow with roof sign
+c00539,car,high,white SUV
+c00506,unsure,low,partial yellow car roof obscured
+c00436,other,high,red box truck
+c00266,other,high,delivery truck with orange box
+c00461,car,high,black car
+c00704,car,high,red hatchback no sign
+c00257,taxi,high,green-yellow with roof sign
+c00851,taxi,high,green-yellow taxi
+c00072,car,high,silver sedan
+c00195,taxi,high,green-yellow with roof sign
+c00483,taxi,high,green-yellow with roof sign
+c00855,taxi,high,yellow with roof sign
+c00137,unsure,low,too blurry to identify
+c00494,car,high,white car
+c00772,bad,high,tiny wheel fragment
+c00550,taxi,high,pink with roof sign
+c00462,car,high,black car
+c00201,other,high,motorcycle with rider
+c00312,unsure,low,too blurry and dark
+c00290,taxi,high,yellow with roof sign
+c00189,other,high,red-cream bus
+c00763,car,high,white SUV
+c00112,taxi,high,green-yellow with roof sign
+c00949,taxi,high,pink with roof sign
+c00183,taxi,high,green-yellow with roof sign
+c00152,car,high,black sedan
+c00824,car,high,silver SUV
+c00325,taxi,high,green-yellow with roof sign
+c00703,car,high,white SUV or pickup
+c01310,car,high,silver SUV behind railings
+c01017,car,high,white car
+c01253,taxi,high,green-yellow with roof sign
+c01530,car,high,silver sedan
+c01251,taxi,high,pink with roof sign
+c01297,unsure,low,blurry red-orange car sign unclear
+c01146,car,high,white SUV
+c01244,car,high,white crossover
+c01081,bad,high,tiny truck rack fragment
+c01057,unsure,low,blurry red-pink car no clear sign
+c01350,taxi,high,yellow with roof sign
+c01315,unsure,low,blurry yellow car no clear sign
+c01585,taxi,high,green-yellow with roof sign
+c01281,taxi,high,green-yellow with roof sign
+c01401,car,high,dark red sedan no sign
+c01151,car,high,silver SUV
+c01568,taxi,high,green-yellow with roof sign
+c01332,car,high,red hatchback no sign
+c01349,other,high,green van
+c01032,bad,medium,two cars merged in box
+c01418,car,high,black SUV behind pole
+c01423,car,high,dark SUV or pickup
+c01293,car,high,black sedan
+c01476,car,high,red hatchback no sign
+c01197,car,high,dark grey sedan
+c01094,other,high,red-cream bus
+c01230,car,high,white SUV
+c01377,unsure,low,severe motion blur red car
+c01238,unsure,low,too blurry orange vehicle
+c01149,car,high,dark grey hatchback
+c01318,taxi,high,yellow with roof sign
+c01125,taxi,high,pink with roof sign
+c01389,car,high,black sedan
+c01539,taxi,high,green-yellow Innova with roof sign
+c01010,taxi,high,green-yellow with roof sign
+c01464,car,medium,blurry white car
+c01482,other,high,white van
+c01343,car,high,dark grey car
+c01266,unsure,low,blurry red car no clear sign
+c01453,car,high,black SUV
+c01528,taxi,high,green-yellow with roof sign
+c01303,taxi,high,green-yellow with roof sign
+c01427,other,medium,covered cart or three-wheeler
+c01481,car,medium,blurry black car
+c01260,car,high,silver car
+c01026,taxi,high,green-yellow with roof sign
+c01173,other,high,red box truck
+c01176,other,high,white box truck
+c01092,taxi,high,pink with roof sign
+c01189,bad,medium,taxi and Grab motorcycle merged
+c01487,car,high,white SUV or hatchback
+c01589,unsure,low,dark maroon-pink car no clear sign
+c01365,taxi,high,pink with roof sign
+c01452,car,medium,blurry grey car
+c01405,car,medium,blurry white car behind pole
+c01123,other,high,dark bus or large truck
+c01031,taxi,high,green-yellow with roof sign
+c01426,taxi,high,green-yellow with roof sign
+c01207,taxi,high,green-yellow with roof sign
+c01466,other,high,white box truck
+c01448,car,high,white sedan
+c01252,taxi,high,yellow partial with roof sign
+c01027,other,high,cargo pickup with cage
+c01301,other,high,red-cream bus
+c01268,taxi,high,pink with roof sign
+c01385,car,high,blue private pickup
+c01099,car,medium,blurry dark car
+c01557,taxi,high,green-yellow with roof sign
+c01516,unsure,low,too dark and blurry
+c01039,car,medium,blurry grey car
+c01195,car,high,white sedan
+c01013,unsure,low,partial pink car no sign visible
+c00080,bad,high,tiny yellow fragment cut off
+c00158,car,high,silver sedan
+c00570,other,medium,blurry white box truck
+c00722,taxi,high,yellow with roof sign
+c00324,taxi,medium,pink-white taxi livery
+c00511,car,high,dark red MPV
+c00659,taxi,high,green-yellow livery
+c00441,car,high,white sedan
+c00779,car,medium,blurry dark car
+c00620,car,high,white sedan
+c00684,car,high,white pickup
+c00857,bad,medium,dark roadside clutter behind cone
+c00179,other,high,box truck
+c00451,taxi,high,pink with roof sign
+c00285,other,high,white van or bus roof
+c00289,taxi,high,yellow with roof sign
+c00122,car,high,dark grey SUV
+c00513,bad,high,blue striped tarp object
+c00449,other,high,red cargo truck
+c00743,other,medium,blurry silver van
+c00866,taxi,high,pink with roof sign
+c00729,car,high,white hatchback or MPV
+c00686,car,high,silver sedan
+c00822,taxi,high,yellow with roof sign
+c00922,other,high,grey box truck
+c00302,taxi,high,pink with roof sign
+c00845,bad,medium,unrecognizable dark clutter
+c00905,bad,medium,covered roadside stall or fragment
+c00683,bad,high,tiny white roof fragment
+c00912,taxi,high,green-yellow livery
+c00388,taxi,high,pink with roof sign
+c00714,other,high,white truck cab
+c00387,taxi,high,pink with roof sign
+c00528,taxi,medium,bright yellow sedan blurry roof
+c00390,taxi,medium,bright pink Altis roof cut off
+c00510,car,high,grey sedan
+c00352,taxi,high,green-yellow livery
+c00193,unsure,low,blurry red sedan no clear sign
+c00235,car,high,white SUV
+c00821,taxi,high,green-yellow livery
+c00965,taxi,high,green-yellow livery with sign
+c00055,other,high,red truck or van roof
+c00447,car,high,dark grey sedan
+c00096,taxi,high,red-pink taxi with roof sign
+c00141,car,high,blurry white sedan
+c00689,taxi,high,pink-white livery with sign
+c00849,taxi,high,green-yellow livery with sign
+c00534,other,high,cargo pickup with blue tarp
+c00258,taxi,high,pink with roof sign
+c00830,other,high,covered pickup or songthaew
+c00135,taxi,high,green-yellow livery
+c00909,car,high,silver pickup
+c00624,taxi,high,green-yellow livery
+c00913,unsure,low,blue car roof obscured no clear sign
+c00501,taxi,high,green-yellow livery
+c00538,car,high,blue hatchback or SUV
+c00643,other,high,red-cream city bus
+c00581,taxi,high,blue with roof sign
+c00343,taxi,high,yellow with roof sign
+c00664,car,high,white SUV or hatchback
+c00611,unsure,low,very blurry yellow sedan
+c00293,taxi,high,green-yellow livery
+c00364,taxi,high,green-yellow livery
+c00957,car,high,black pickup
+c00014,car,high,grey SUV
+c00086,bad,high,tiny yellow roof fragment
+c00370,taxi,high,blue with roof sign
+c00165,other,high,red-cream city bus
+c00865,car,medium,gold-yellow sedan no roof sign
+c00335,other,high,white commuter van
+c00059,car,high,dark grey car
+c00354,taxi,high,green-yellow livery with sign
+c00576,taxi,high,pink-red with roof sign
+c00338,taxi,high,blue with roof sign
+c00255,car,high,white car
+c00791,taxi,high,yellow Altis with yellow plate
+c00833,taxi,high,green-yellow livery with sign
+c00665,other,high,white van
+c00560,taxi,high,green-yellow livery with sign
+c00208,bad,high,tiny yellow fragment cut off
+c00287,car,high,white car
+c00001,taxi,high,yellow with roof sign
+c00341,taxi,high,green-yellow livery
+c00269,car,high,white hatchback or SUV
+c00265,other,high,tuk-tuk
+c00800,taxi,high,pink with door text
+c00806,car,medium,dark red sedan no roof sign
+c00095,car,high,white sedan
+c00950,taxi,high,green-yellow livery with sign
+c00042,taxi,high,green-yellow livery with sign
+c00790,taxi,high,green-yellow livery with sign
+c00981,taxi,high,green-yellow livery with sign
+c00817,taxi,high,green-yellow livery with sign
+c00628,other,high,red-cream city bus
+c00045,bad,high,pole fixture or non-vehicle
+c00161,taxi,high,yellow with roof sign
+c00044,car,medium,white pickup front cropped
+c00444,car,high,dark grey car
+c00787,taxi,high,pink-red with roof sign
+c00006,taxi,high,green-yellow livery
+c00250,car,high,dark grey car
+c00823,taxi,high,green-yellow livery
+c00075,car,high,black hatchback or SUV
+c00512,bad,high,blue striped tarp object
+c00940,other,medium,green covered small truck or tuk-tuk
+c00391,taxi,high,pink with roof sign
+c00895,car,medium,dark car in shadow
+c00432,taxi,high,yellow with roof sign
+c00068,taxi,high,green-yellow livery
+c00167,car,high,red hatchback no roof sign
+c00904,car,high,black SUV
+c00730,taxi,high,yellow with roof sign
+c00554,car,high,white MPV or SUV
+c00366,taxi,high,yellow with roof sign
+c00345,other,high,white box cargo truck
+c00584,car,high,dark grey car
+c00535,taxi,high,yellow with roof sign
+c00398,other,high,box cargo pickup truck
+c00185,car,high,black hatchback partially occluded
+c00348,car,high,black car
+c01363,taxi,high,yellow with roof sign
+c01442,other,high,red-cream city bus
+c01048,car,high,silver SUV
+c01308,car,high,white car
+c01063,taxi,high,green-yellow livery with sign
+c01463,taxi,high,green-yellow livery with sign
+c01598,other,medium,silver van
+c01082,other,high,songthaew rear
+c01158,taxi,high,yellow with roof sign
+c01262,car,high,dark maroon sedan
+c01162,other,high,box cargo pickup truck
+c01046,taxi,high,pink with roof sign
+c01558,taxi,high,yellow with roof sign
+c01421,other,medium,black boxy van or MPV
+c01373,car,high,silver SUV
+c01058,taxi,high,yellow with roof sign
+c01560,car,medium,grey MPV or hatchback
+c01595,car,high,black SUV
+c01196,car,high,dark grey car
+c01443,taxi,high,green-yellow livery with sign
+c01283,taxi,high,green-yellow livery
+c01112,car,high,silver sedan
+c01305,car,high,white car
+c01232,taxi,high,green-yellow livery
+c01199,other,high,box cargo pickup truck
+c01086,unsure,low,extremely blurry grey blob
+c01511,taxi,high,pink with roof sign
+c01408,taxi,high,pink-red with roof sign
+c01345,taxi,high,green-yellow livery
+c01114,taxi,medium,white car with roof sign
+c01462,car,high,red car no roof sign
+c01070,car,high,grey SUV
+c01342,car,medium,white pickup with moto nearby
+c01053,other,high,songthaew rear
+c01243,other,high,white van
+c01117,car,high,grey car
+c01431,car,high,maroon hatchback or MPV
+c01428,taxi,high,green-yellow livery with sign
+c01584,car,high,dark red car no roof sign
+c01339,car,high,black SUV
+c01477,car,high,red hatchback
+c01566,car,high,white SUV or MPV
+c01379,taxi,high,orange with roof sign
+c01059,taxi,high,green-yellow livery with sign
+c01016,car,high,white car
+c01445,taxi,high,pink taxi with roof sign
+c01490,other,high,blue bus
+c01594,other,high,box cargo truck
+c01394,taxi,high,green-yellow livery with sign
+c01075,bad,high,roadside striped barrier or sign
+c01122,taxi,high,yellow with roof sign
+c01407,other,high,box cargo pickup truck
+c01278,other,medium,blurry white cab-over truck
+c01115,bad,high,advertising sign on pillar
+c01025,taxi,high,green-yellow livery with sign
+c01508,taxi,high,green-yellow livery with sign
+c01011,taxi,high,green-yellow livery with sign
+c01547,car,high,white hatchback or SUV
+c01211,other,high,white van
+c01473,taxi,high,green-yellow livery
+c01348,car,high,red SUV with black roof
+c01216,bad,high,partial wheel and fender fragment
+c01084,taxi,medium,hazy yellow sedan with roof bump
+c01143,taxi,high,green-yellow livery with sign
+c01582,car,high,silver sedan
+c01309,car,high,white car
+c01440,bad,high,tiny roof fragment cut off
+c01514,car,high,white car
+c01271,unsure,low,pink-red sedan no clear roof sign
+c01341,car,high,white SUV
+c01366,other,high,red-yellow city bus
+c01392,taxi,high,blue with roof sign
+c00423,taxi,high,green and yellow livery
+c00859,other,medium,dark truck rear
+c00514,taxi,high,green-yellow with roof sign
+c00377,car,high,white pickup or SUV
+c00220,taxi,high,orange with roof sign
+c00744,car,high,white SUV
+c00015,other,high,white van
+c00294,taxi,high,yellow with roof sign
+c00305,taxi,medium,orange sedan with roof sign
+c00389,unsure,medium,pink car blurry no clear sign
+c00594,other,high,red-white light truck
+c00691,other,high,red bus roof
+c00613,taxi,high,yellow with roof sign
+c00786,taxi,medium,yellow Altis roof cropped
+c00839,taxi,high,yellow with TAXI sign
+c00375,car,high,red hatchback no sign
+c00982,taxi,high,green and yellow livery
+c00371,taxi,medium,pink sedan roof sign edge
+c00172,car,high,white car
+c00680,car,high,grey MPV
+c00147,taxi,medium,yellow sedan
+c00186,car,high,white sedan
+c00043,car,high,white car
+c00597,taxi,high,yellow with roof sign
+c00568,bad,high,roadside barrier or structure
+c00120,other,high,dark bus top view
+c00590,car,high,silver car
+c00587,car,high,silver sedan
+c00062,car,high,silver sedan
+c00749,car,high,white car
+c00700,car,high,silver pickup
+c00414,taxi,high,pink with roof sign
+c00003,car,high,blue hatchback no sign
+c00058,taxi,high,green-yellow with roof sign
+c00223,car,high,silver car
+c00708,taxi,medium,pink sedan possible roof sign
+c00101,car,high,small yellow-gold hatchback
+c00925,car,high,black car
+c00221,taxi,high,green and yellow livery
+c00446,car,high,black sedan
+c00004,taxi,high,yellow with TAXI roof sign
+c00052,car,medium,gold-yellow hatchback no sign
+c00017,car,high,yellow Mitsubishi no sign
+c00734,taxi,high,yellow-green with roof sign
+c00897,taxi,high,orange-red with roof sign
+c00306,taxi,high,yellow with roof sign
+c00882,other,high,orange bus
+c00155,other,high,white bus or van roof
+c00424,car,medium,blurry white car in traffic
+c00292,taxi,high,yellow-green with roof sign
+c00041,taxi,high,green-yellow with roof sign
+c00329,car,high,silver hatchback
+c00429,car,high,black SUV
+c00079,car,high,silver sedan
+c00028,other,high,box truck cargo roof
+c00254,car,high,silver sedan
+c00737,taxi,high,blue with roof sign and yellow plate
+c00458,taxi,high,red-pink with white roof sign
+c00383,car,high,grey pickup
+c00313,other,high,white van
+c00084,taxi,high,green-yellow with roof sign
+c00574,other,high,red box truck
+c00136,car,medium,blurry white SUV or car
+c00111,car,high,black sedan
+c00194,taxi,high,green-yellow with roof sign
+c00178,unsure,medium,red-pink car front roof cropped
+c00869,taxi,high,green-yellow with roof sign
+c00496,taxi,high,green-yellow with roof sign
+c00129,unsure,low,very blurry yellow car cropped
+c00337,other,high,green light truck
+c00608,taxi,high,pink sedan with roof sign
+c00124,car,high,white car
+c00727,taxi,medium,pink sedan likely roof sign
+c00629,car,high,orange SUV with black roof
+c00288,taxi,high,pink with roof sign
+c00589,car,high,white SUV
+c00877,car,high,black MPV
+c00935,taxi,high,pink with roof sign
+c00575,car,high,silver car or SUV
+c00315,unsure,low,very blurry vehicle behind foliage
+c00230,taxi,high,green-yellow with roof sign
+c00698,other,high,white delivery box truck
+c00810,car,high,grey car
+c00711,unsure,medium,red-pink car roof cropped
+c00076,car,high,black pickup or SUV
+c00633,car,high,black SUV
+c00955,car,high,white SUV
+c00247,taxi,high,blue with roof sign and yellow plate
+c00476,car,high,black car behind wires
+c00670,car,medium,white Alphard MPV
+c00085,taxi,high,green and yellow livery
+c00469,other,high,orange bus
+c00225,taxi,high,green and yellow livery
+c00774,taxi,high,blue Altis with taxi door markings
+c00331,other,high,motorcycle
+c00233,other,high,bus roof top view
+c00615,taxi,high,yellow sedan with roof sign
+c00919,taxi,high,blue with roof sign
+c00211,taxi,high,yellow with roof sign
+c00579,taxi,high,yellow with roof sign
+c00502,taxi,medium,yellow sedan partly cropped
+c00537,taxi,high,green-yellow with roof sign
+c00196,taxi,high,pink sedan with roof sign
+c00175,car,high,white car
+c01393,taxi,high,green-yellow with roof sign
+c01275,car,medium,blurry dark red car no sign
+c01406,car,high,white car
+c01474,car,high,dark red SUV
+c01411,taxi,high,yellow Altis with yellow plate
+c01160,other,high,small white cargo truck
+c01237,taxi,high,yellow with roof sign
+c01544,other,high,white commercial truck
+c01224,unsure,low,extremely blurry unclear vehicle
+c01444,taxi,high,green-yellow with roof sign
+c01580,car,high,white car
+c01316,taxi,high,green-yellow with roof sign
+c01132,car,high,dark grey car
+c01284,taxi,high,green-yellow with roof sign
+c01107,taxi,high,pink sedan with roof sign
+c01241,car,medium,dark car behind motorcycles
+c01370,car,medium,dark car partly cropped
+c01165,car,high,white MPV
+c01458,taxi,high,green-yellow with roof sign
+c01446,other,high,blue tuk-tuk
+c01510,taxi,high,green-yellow with roof sign
+c01409,taxi,high,green and yellow livery
+c01110,taxi,high,blue with roof sign
+c01111,taxi,high,green-yellow with roof sign
+c01588,car,high,dark red car no sign
+c01398,taxi,high,green-yellow with roof sign
+c01206,taxi,high,pink with roof sign
+c01130,car,medium,blurry white SUV or car
+c01137,taxi,medium,blue sedan likely roof sign
+c01140,taxi,high,yellow with roof sign
+c01469,car,high,black SUV or car
+c01296,taxi,high,yellow-green with roof sign
+c01154,other,high,red bus roof
+c01485,car,high,white sedan
+c01386,car,high,silver pickup in haze
+c01471,car,high,white SUV
+c01142,taxi,medium,blue sedan likely roof sign
+c01432,car,high,grey pickup
+c01362,taxi,medium,blurry yellow sedan with roof sign
+c01214,bad,medium,thin edge fragment of silver car
+c01118,bad,high,roadside sign or banner
+c01533,car,medium,white car front quarter
+c01326,taxi,high,green-yellow with roof sign
+c01567,car,medium,blurry black car
+c01170,car,high,yellow hatchback no sign
+c01460,taxi,high,pink with roof sign
+c01550,car,medium,black pickup truck
+c01127,taxi,high,pink with roof sign
+c01215,car,high,silver SUV
+c01587,taxi,high,green-yellow with roof sign
+c01553,car,high,dark red SUV no sign
+c01493,taxi,high,pink with roof sign
+c01085,car,high,black hatchback
+c01470,car,high,silver car
+c01061,taxi,high,green-yellow with roof sign
+c01028,car,high,lime green hatchback no sign
+c01288,other,high,dark green large truck
+c01152,taxi,high,yellow with roof sign
+c01354,car,high,dark red sedan no sign
+c01003,car,high,blue-grey EV SUV
+c01136,taxi,high,green-yellow livery partly cropped
+c01495,taxi,high,pink with roof sign
+c01119,taxi,high,pink with roof sign
+c01395,bad,high,street sign blocking car
+c01249,taxi,high,yellow with roof sign
+c01064,car,high,dark grey SUV
+c01187,taxi,high,pink with roof sign
+c01475,taxi,high,green-yellow with roof sign
+c01129,car,high,white SUV
+c01486,other,high,delivery box truck
+c01542,taxi,high,yellow-orange with roof sign
+c01454,other,high,white van
+c01193,taxi,high,yellow Altis with roof sign
+c01304,car,high,white car
+c01282,taxi,high,green-yellow with roof sign
+c01181,other,high,large cargo truck
+c01104,taxi,high,green-yellow with roof sign
+c01175,unsure,low,very blurry red-pink car
+c01144,other,high,songthaew with passengers
+c01317,bad,medium,cropped front corner fragment
+c01036,unsure,low,too blurry and dark to identify
+c01436,car,high,white car partly overlapped
+c00998,taxi,medium,pink Altis sedan
+c01242,unsure,low,blurry white vehicle behind foliage
+c01067,car,high,black hatchback
+c01504,taxi,high,green-yellow with roof sign
+c01383,unsure,medium,orange-red sedan no clear roof sign
+c01424,other,high,red BMTA bus

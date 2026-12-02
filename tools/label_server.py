@@ -71,11 +71,12 @@ Taxi = metered taxi of any colour (pink, green-yellow, blue, red-blue, orange...
 <div class="grid" id="g"></div>
 <script>
 const ORDER=["car","taxi","other","bad","unsure"], NAME={car:"car",taxi:"TAXI",other:"other vehicle",bad:"not a vehicle",unsure:"unsure"};
-let page=null, hist=[];
+let page=null, hist=[], shownAt=Date.now();
 async function load(offset){
   const r=await fetch(offset===undefined?"/api/page":"/api/page?offset="+offset); page=await r.json(); render();
 }
 function render(){
+  shownAt=Date.now();
   document.getElementById("prog").textContent=`${page.done} / ${page.total} labelled  (taxi ${page.taxis})`;
   const g=document.getElementById("g"); g.innerHTML="";
   page.items.forEach(it=>{
@@ -89,6 +90,8 @@ function render(){
 }
 async function save(){
   if(!page.items.length) return;
+  if(page.items.every(i=>i.label==="car") && (Date.now()-shownAt)<20000 &&
+     !confirm("Every crop on this page is still 'car' and it has been open under 20 seconds. Save anyway?")) return;
   await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify(page.items.map(i=>({crop_id:i.crop_id,label:i.label})))});
   hist.push(page.offset); load();

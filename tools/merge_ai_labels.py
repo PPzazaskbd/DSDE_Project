@@ -36,30 +36,35 @@ def merge():
     lab = lab.drop_duplicates("crop_id", keep="last")
     missing = set(idx.crop_id) - set(lab.crop_id)
     lab[["crop_id", "label", "confidence", "note"]].to_csv(LUNA, index=False)
-    print(f"luna labels: {len(lab)} crops, {len(missing)} still missing; {lab.label.value_counts().to_dict()}")
+    print(f"ai labels: {len(lab)} crops, {len(missing)} still missing; {lab.label.value_counts().to_dict()}")
 
 
 def sample(n_taxi=72, n_other=72, seed=5):
     lab = pd.read_csv(LUNA)
     human = set(pd.read_csv(HUMAN).crop_id) if HUMAN.exists() else set()
     lab = lab[~lab.crop_id.isin(human)]
+    strata = pd.read_csv(config.DATA / "labels" / "candidates.csv")[["crop_id", "stratum"]]
+    lab = lab.merge(strata, on="crop_id")
     t = lab[lab.label == "taxi"].sample(min(n_taxi, (lab.label == "taxi").sum()), random_state=seed)
-    o = lab[lab.label != "taxi"].sample(n_other, random_state=seed)
+    non = lab[lab.label != "taxi"]
+    # half the non-taxi sample from colourful crops: red/pink/yellow private cars are the hard negatives
+    col = non[non.stratum != "plain"].sample(n_other // 2, random_state=seed)
+    o = pd.concat([col, non[non.stratum == "plain"].sample(n_other - len(col), random_state=seed)])
     s = pd.concat([t, o]).sample(frac=1, random_state=seed)[["crop_id"]]
     s.to_csv(SAMPLE, index=False)
-    print(f"review sample: {len(s)} crops ({len(t)} Luna-taxi, {len(o)} other) -> {SAMPLE}")
+    print(f"review sample: {len(s)} crops ({len(t)} AI-taxi, {len(o)} other) -> {SAMPLE}")
 
 
 def agree():
     luna, human = pd.read_csv(LUNA), pd.read_csv(HUMAN)
-    m = luna.merge(human, on="crop_id", suffixes=("_luna", "_human"))
-    m = m[(m.label_luna != "unsure") & (m.label_human != "unsure")]
+    m = luna.merge(human, on="crop_id", suffixes=("_ai", "_human"))
+    m = m[(m.label_ai != "unsure") & (m.label_human != "unsure")]
     print(f"{len(m)} crops labelled by both (unsure excluded)")
-    print("exact label agreement:", round((m.label_luna == m.label_human).mean(), 3))
-    lt, ht = m.label_luna.eq("taxi"), m.label_human.eq("taxi")
-    print(f"taxi vs not: agreement {round((lt == ht).mean(), 3)}; Luna taxi precision "
+    print("exact label agreement:", round((m.label_ai == m.label_human).mean(), 3))
+    lt, ht = m.label_ai.eq("taxi"), m.label_human.eq("taxi")
+    print(f"taxi vs not: agreement {round((lt == ht).mean(), 3)}; AI taxi precision "
           f"{round((lt & ht).sum() / max(lt.sum(), 1), 3)}, recall {round((lt & ht).sum() / max(ht.sum(), 1), 3)}")
-    print(pd.crosstab(m.label_human, m.label_luna, rownames=["human"], colnames=["luna"]))
+    print(pd.crosstab(m.label_human, m.label_ai, rownames=["human"], colnames=["ai"]))
 
 
 if __name__ == "__main__":
