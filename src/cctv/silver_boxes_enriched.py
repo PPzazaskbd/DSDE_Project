@@ -30,7 +30,9 @@ MERGE_IOU = 0.7
 COUNT_CONF = 0.25
 MIN_SIDE = 6
 TAXI_FRAC = 0.22
-CLF_THRESHOLD = 0.5
+# chosen on validation sites so the predicted taxi rate matches the labelled rate (data/classifier/threshold.json)
+_TH = config.DATA / "classifier" / "threshold.json"
+CLF_THRESHOLD = __import__("json").loads(_TH.read_text())["threshold"] if _TH.exists() else 0.5
 STATIC_IOU = 0.5
 STATIC_SHARE = 0.25
 STATIC_MIN_FRAMES = 5
