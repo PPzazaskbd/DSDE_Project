@@ -4,6 +4,7 @@ import gzip
 import json
 import re
 
+from bs4 import BeautifulSoup
 import pandas as pd
 
 
@@ -20,15 +21,13 @@ def timestamp(value):
 
 
 def parse_html(content, gauge_id, expected_code=None, expected_day=None):
-    from lxml import html
-
-    doc = html.fromstring(content.decode("utf-8-sig"))
-    bodies = doc.xpath('//tbody[@id="rainhistorybody"]')
+    soup = BeautifulSoup(content.decode("utf-8-sig"), "html.parser")
+    bodies = soup.find_all("tbody", id="rainhistorybody")
     if len(bodies) != 1:
         raise ValueError("Missing BMA rain history table")
     rows = []
-    for row in bodies[0].xpath("./tr"):
-        cells = [td.text_content().strip() for td in row.xpath("./td")]
+    for row in bodies[0].find_all("tr", recursive=False):
+        cells = [td.get_text().strip() for td in row.find_all("td", recursive=False)]
         if len(cells) < 9:
             if len(cells) <= 1:
                 continue

@@ -1,6 +1,6 @@
 # Thesis
 
-**Do Bangkok CCTV locations near a rail station show a different taxi share than locations far from one?**
+**Does taxi share differ between locations near and far from rail stations in Bangkok?**
 
 The direction of the difference is not assumed. The user confirmed this objective on 28 Nov 2026 and kept it for the 2 Dec 2026 restart. Every decision referred to below is logged in `DE_DECISIONS.md`.
 

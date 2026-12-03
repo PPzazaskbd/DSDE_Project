@@ -13,3 +13,9 @@ models/
 runs/
 *.pt
 data_slice/
+
+# local handoff archives and credentials
+handoff_artifacts/
+.env
+.env.*
+!.env.example
