@@ -8,6 +8,7 @@ Course project investigating whether taxi share differs between Bangkok camera l
 - [Team work briefs](docs/handoff/team_tasks.md): source-only EDA, Parquet checks, visualization, and embeddings.
 - [Artifact manifest](docs/handoff/artifacts.json): shared ZIP contents, sizes, and SHA-256 checksums. Download URLs are pending; obtain the archives from the sender.
 - [Current EDA](docs/eda/EDA.md) and [initial study results](docs/results/near_far_first_look.md).
+- [Course source-image EDA](docs/eda/source_image_eda.md): reproducible coverage, image-quality, and brightness checks using only course images and camera metadata.
 
 ## Setup (PowerShell)
 
