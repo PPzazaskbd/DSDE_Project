@@ -7,6 +7,10 @@ __pycache__/
 
 # data and old project (large, not versioned)
 data/
+# Ship the dashboard's rail overlay while keeping other generated data ignored.
+!dashboard/data/
+dashboard/data/*
+!dashboard/data/rail_lines.geojson
 archive/
 work/
 models/
