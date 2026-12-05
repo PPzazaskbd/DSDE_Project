@@ -430,8 +430,9 @@ st.divider()
 st.subheader("4. Rail Distance vs Taxi Activity")
 st.caption(
     "Relationship between distance from the nearest rail station "
-    "and taxi detections per sampled frame. Normal-point outliers "
-    "are removed using the IQR method. Henri Dunant is highlighted separately."
+    "and taxi detections per sampled frame. Each point is a camera. "
+    "The linear trend uses all displayed cameras, including Henri Dunant, "
+    "which is highlighted separately."
 )
 
 # Remove missing and infinite values
@@ -489,6 +490,31 @@ if not scatter_data.empty:
         opacity=0.7,
     )
 
+
+    x = scatter_data["dist_rail_m"].to_numpy(dtype=float)
+    y = scatter_data["taxi_detections_per_frame"].to_numpy(dtype=float)
+    if len(x) >= 2 and np.ptp(x) > 0:
+        slope, intercept = np.polyfit(x, y, 1)
+        line_x = [float(x.min()), float(x.max())]
+        fig_scatter.add_scatter(
+            x=line_x,
+            y=[float(slope * value + intercept) for value in line_x],
+            mode="lines",
+            name="Linear trend (all cameras)",
+            line={"color": "#20A486", "width": 3, "dash": "dash"},
+            hovertemplate="Linear trend<br>Distance: %{x:.0f} m<br>Taxi detections / frame: %{y:.3f}<extra></extra>",
+        )
+        if np.ptp(y) > 0:
+            correlation = float(np.corrcoef(x, y)[0, 1])
+            st.caption(
+                f"Pearson r = {correlation:.3f} | R² = {correlation ** 2:.3f} | "
+                f"n = {len(x)} cameras. Dashed line: ordinary least-squares fit. "
+                "Association does not establish causation."
+            )
+        else:
+            st.caption("Taxi activity is constant; Pearson correlation is undefined.")
+    else:
+        st.caption("A linear trend needs at least two cameras with different rail distances.")
 
     fig_scatter.update_layout(
         legend_title_text="Point Type",
