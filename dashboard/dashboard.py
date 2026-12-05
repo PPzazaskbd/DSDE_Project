@@ -1,3 +1,4 @@
+import numpy as np
 import json
 from pathlib import Path
 
@@ -422,43 +423,81 @@ st.dataframe(
 )
 
 
+
+
 # 4. Scatter Plot: Rail Distance vs Taxi Activity
 st.divider()
 st.subheader("4. Rail Distance vs Taxi Activity")
 st.caption(
-    "Explore the relationship between distance from the nearest "
-    "rail station and taxi detections per sampled frame."
+    "Relationship between distance from the nearest rail station "
+    "and taxi detections per sampled frame. Normal-point outliers "
+    "are removed using the IQR method. Henri Dunant is highlighted separately."
 )
 
-fig_scatter = px.scatter(
-    map_df,
-    x="dist_rail_m",
-    y="taxi_detections_per_frame",
-    color="distance_band",
-    hover_name="name_en",
-    hover_data={
-        "camera_id": True,
-        "nearest_stop_name": True,
-        "dist_rail_m": ":.0f",
-        "taxi_detections_per_frame": ":.3f",
-        "distance_band": True,
-    },
-    category_orders={
-        "distance_band": ["Near", "Middle", "Far"]
-    },
-    labels={
-        "dist_rail_m": "Distance from Nearest Rail Station (m)",
-        "taxi_detections_per_frame": "Taxi Detections per Frame",
-        "distance_band": "Distance Group",
-    },
-    opacity=0.7,
+# Remove missing and infinite values
+scatter_data = map_df.replace(
+    [np.inf, -np.inf], np.nan
+).dropna(
+    subset=["dist_rail_m", "taxi_detections_per_frame"]
+).copy()
+
+
+# Classify taxi activity by detections per frame
+scatter_data["activity_level"] = pd.cut(
+    scatter_data["taxi_detections_per_frame"],
+    bins=[-float("inf"), 0.5, 1.0, float("inf")],
+    labels=["Low (< 0.5)", "Medium (0.5–1.0)", "High (>= 1.0)"],
+    right=False,
+)
+scatter_data["is_henri"] = scatter_data["name_en"].str.contains(
+    "Henri Dunant", case=False, na=False
 )
 
-fig_scatter.update_layout(
-    legend_title_text="Distance Group",
-)
 
-st.plotly_chart(fig_scatter, use_container_width=True)
+if not scatter_data.empty:
+    
+    fig_scatter = px.scatter(
+        scatter_data,
+        x="dist_rail_m",
+        y="taxi_detections_per_frame",
+        color="activity_level",
+        symbol="is_henri",
+        color_discrete_map={
+            "Low (< 0.5)": "#636EFA",
+            "Medium (0.5–1.0)": "#FECB52",
+            "High (>= 1.0)": "#EF553B",
+        },
+        symbol_map={
+            True: "diamond",
+            False: "circle",
+        },
+        hover_name="name_en",
+        hover_data={
+            "camera_id": True,
+            "nearest_stop_name": True,
+            "dist_rail_m": ":.0f",
+            "taxi_detections_per_frame": ":.3f",
+            "activity_level": True,
+            "is_henri": False,
+        },
+        labels={
+            "dist_rail_m": "Distance from Nearest Rail Station (m)",
+            "taxi_detections_per_frame": "Taxi Detections per Frame",
+            "activity_level": "Taxi Activity Level",
+            "is_henri": "Henri Dunant",
+        },
+        opacity=0.7,
+    )
+
+
+    fig_scatter.update_layout(
+        legend_title_text="Point Type",
+    )
+
+    st.plotly_chart(fig_scatter, use_container_width=True)
+
+else:
+    st.info("No valid camera data available for scatter plot.")
 
 
 st.divider()
