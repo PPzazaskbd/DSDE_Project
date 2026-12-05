@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent
 GOLD_DIR = BASE_DIR / "data" / "gold"
 HOUR_FILE = GOLD_DIR / "camera_hour.parquet"
 SUMMARY_FILE = GOLD_DIR / "camera_summary.parquet"
+RAIL_FILE = BASE_DIR / "data" / "rail_lines.geojson"
 
 if not HOUR_FILE.exists() or not SUMMARY_FILE.exists():
     st.error("หาไฟล์ Parquet ไม่เจอ กรุณาวางไฟล์ไว้ที่ data/gold/ ตามโครงสร้างที่แจ้ง")
@@ -64,6 +66,13 @@ try:
 except Exception as exc:
     st.error(f"อ่านไฟล์ข้อมูลไม่สำเร็จ: {exc}")
     st.stop()
+
+if not RAIL_FILE.exists():
+    st.error("หาไฟล์ rail_lines.geojson ไม่เจอ")
+    st.stop()
+
+with open(RAIL_FILE, encoding="utf-8") as f:
+    rail_geojson = json.load(f)
     
 # Data Quality Check
 st.divider()
@@ -342,6 +351,17 @@ def marker_color(value):
 visible_map = visible_map.copy()
 visible_map["marker_color"] = visible_map["taxi_detections_per_frame"].apply(marker_color)
 
+rail_layer = pdk.Layer(
+    "GeoJsonLayer",
+    data=rail_geojson,
+    stroked=True,
+    filled=False,
+    get_line_color="properties.color",
+    get_line_width=4,
+    line_width_min_pixels=2,
+    pickable=False,
+)
+
 if not visible_map.empty:
     layer = pdk.Layer(
         "ScatterplotLayer",
@@ -354,7 +374,7 @@ if not visible_map.empty:
     )
     view = pdk.ViewState(latitude=13.7563, longitude=100.5018, zoom=10, pitch=0)
     deck = pdk.Deck(
-        layers=[layer],
+        layers=[rail_layer, layer],
         initial_view_state=view,
         tooltip={
             "html": (
