@@ -1,3 +1,5 @@
+import numpy as np
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 GOLD_DIR = BASE_DIR / "data" / "gold"
 HOUR_FILE = GOLD_DIR / "camera_hour.parquet"
 SUMMARY_FILE = GOLD_DIR / "camera_summary.parquet"
+RAIL_FILE = BASE_DIR / "data" / "rail_lines.geojson"
 
 if not HOUR_FILE.exists() or not SUMMARY_FILE.exists():
     st.error("หาไฟล์ Parquet ไม่เจอ กรุณาวางไฟล์ไว้ที่ data/gold/ ตามโครงสร้างที่แจ้ง")
@@ -64,6 +67,13 @@ try:
 except Exception as exc:
     st.error(f"อ่านไฟล์ข้อมูลไม่สำเร็จ: {exc}")
     st.stop()
+
+if not RAIL_FILE.exists():
+    st.error("หาไฟล์ rail_lines.geojson ไม่เจอ")
+    st.stop()
+
+with open(RAIL_FILE, encoding="utf-8") as f:
+    rail_geojson = json.load(f)
     
 # Data Quality Check
 st.divider()
@@ -342,6 +352,17 @@ def marker_color(value):
 visible_map = visible_map.copy()
 visible_map["marker_color"] = visible_map["taxi_detections_per_frame"].apply(marker_color)
 
+rail_layer = pdk.Layer(
+    "GeoJsonLayer",
+    data=rail_geojson,
+    stroked=True,
+    filled=False,
+    get_line_color="properties.color",
+    get_line_width=4,
+    line_width_min_pixels=2,
+    pickable=False,
+)
+
 if not visible_map.empty:
     layer = pdk.Layer(
         "ScatterplotLayer",
@@ -354,7 +375,7 @@ if not visible_map.empty:
     )
     view = pdk.ViewState(latitude=13.7563, longitude=100.5018, zoom=10, pitch=0)
     deck = pdk.Deck(
-        layers=[layer],
+        layers=[rail_layer, layer],
         initial_view_state=view,
         tooltip={
             "html": (
@@ -400,6 +421,84 @@ st.dataframe(
     use_container_width=True,
     hide_index=True,
 )
+
+
+
+
+# 4. Scatter Plot: Rail Distance vs Taxi Activity
+st.divider()
+st.subheader("4. Rail Distance vs Taxi Activity")
+st.caption(
+    "Relationship between distance from the nearest rail station "
+    "and taxi detections per sampled frame. Normal-point outliers "
+    "are removed using the IQR method. Henri Dunant is highlighted separately."
+)
+
+# Remove missing and infinite values
+scatter_data = map_df.replace(
+    [np.inf, -np.inf], np.nan
+).dropna(
+    subset=["dist_rail_m", "taxi_detections_per_frame"]
+).copy()
+
+
+# Classify taxi activity by detections per frame
+scatter_data["activity_level"] = pd.cut(
+    scatter_data["taxi_detections_per_frame"],
+    bins=[-float("inf"), 0.5, 1.0, float("inf")],
+    labels=["Low (< 0.5)", "Medium (0.5–1.0)", "High (>= 1.0)"],
+    right=False,
+)
+scatter_data["is_henri"] = scatter_data["name_en"].str.contains(
+    "Henri Dunant", case=False, na=False
+)
+
+
+if not scatter_data.empty:
+    
+    fig_scatter = px.scatter(
+        scatter_data,
+        x="dist_rail_m",
+        y="taxi_detections_per_frame",
+        color="activity_level",
+        symbol="is_henri",
+        color_discrete_map={
+            "Low (< 0.5)": "#636EFA",
+            "Medium (0.5–1.0)": "#FECB52",
+            "High (>= 1.0)": "#EF553B",
+        },
+        symbol_map={
+            True: "diamond",
+            False: "circle",
+        },
+        hover_name="name_en",
+        hover_data={
+            "camera_id": True,
+            "nearest_stop_name": True,
+            "dist_rail_m": ":.0f",
+            "taxi_detections_per_frame": ":.3f",
+            "activity_level": True,
+            "is_henri": False,
+        },
+        labels={
+            "dist_rail_m": "Distance from Nearest Rail Station (m)",
+            "taxi_detections_per_frame": "Taxi Detections per Frame",
+            "activity_level": "Taxi Activity Level",
+            "is_henri": "Henri Dunant",
+        },
+        opacity=0.7,
+    )
+
+
+    fig_scatter.update_layout(
+        legend_title_text="Point Type",
+    )
+
+    st.plotly_chart(fig_scatter, use_container_width=True)
+
+else:
+    st.info("No valid camera data available for scatter plot.")
+
 
 st.divider()
 st.subheader("Taxi Share by Distance Group")
