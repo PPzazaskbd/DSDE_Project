@@ -421,6 +421,46 @@ st.dataframe(
     hide_index=True,
 )
 
+
+# 4. Scatter Plot: Rail Distance vs Taxi Activity
+st.divider()
+st.subheader("4. Rail Distance vs Taxi Activity")
+st.caption(
+    "Explore the relationship between distance from the nearest "
+    "rail station and taxi detections per sampled frame."
+)
+
+fig_scatter = px.scatter(
+    map_df,
+    x="dist_rail_m",
+    y="taxi_detections_per_frame",
+    color="distance_band",
+    hover_name="name_en",
+    hover_data={
+        "camera_id": True,
+        "nearest_stop_name": True,
+        "dist_rail_m": ":.0f",
+        "taxi_detections_per_frame": ":.3f",
+        "distance_band": True,
+    },
+    category_orders={
+        "distance_band": ["Near", "Middle", "Far"]
+    },
+    labels={
+        "dist_rail_m": "Distance from Nearest Rail Station (m)",
+        "taxi_detections_per_frame": "Taxi Detections per Frame",
+        "distance_band": "Distance Group",
+    },
+    opacity=0.7,
+)
+
+fig_scatter.update_layout(
+    legend_title_text="Distance Group",
+)
+
+st.plotly_chart(fig_scatter, use_container_width=True)
+
+
 st.divider()
 st.subheader("Taxi Share by Distance Group")
 st.dataframe(
