@@ -68,12 +68,12 @@ except Exception as exc:
     st.error(f"อ่านไฟล์ข้อมูลไม่สำเร็จ: {exc}")
     st.stop()
 
-if not RAIL_FILE.exists():
-    st.error("หาไฟล์ rail_lines.geojson ไม่เจอ")
-    st.stop()
-
-with open(RAIL_FILE, encoding="utf-8") as f:
-    rail_geojson = json.load(f)
+try:
+    with open(RAIL_FILE, encoding="utf-8") as f:
+        rail_geojson = json.load(f)
+except (OSError, json.JSONDecodeError):
+    rail_geojson = {"type": "FeatureCollection", "features": []}
+    st.warning("Rail lines are unavailable. Camera locations and all charts are still shown.")
     
 # Data Quality Check
 st.divider()
