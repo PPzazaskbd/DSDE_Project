@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.express as px
 import pydeck as pdk
 import streamlit as st
+from scipy.stats import linregress
 
 st.set_page_config(
     page_title="Bangkok Taxi & Rail Dashboard",
@@ -430,8 +431,9 @@ st.divider()
 st.subheader("4. Rail Distance vs Taxi Activity")
 st.caption(
     "Relationship between distance from the nearest rail station "
-    "and taxi detections per sampled frame. Normal-point outliers "
-    "are removed using the IQR method. Henri Dunant is highlighted separately."
+    "and taxi detections per sampled frame. Each point is a camera. "
+    "The linear trend uses only the displayed cameras. Outliers are defined "
+    "by the 1.5×IQR limits on rail distance or taxi detections per frame."
 )
 
 # Remove missing and infinite values
@@ -441,6 +443,31 @@ scatter_data = map_df.replace(
     subset=["dist_rail_m", "taxi_detections_per_frame"]
 ).copy()
 
+exclude_outliers = st.checkbox("Exclude IQR outliers", value=True)
+outlier_columns = ["dist_rail_m", "taxi_detections_per_frame"]
+q1 = scatter_data[outlier_columns].quantile(0.25)
+q3 = scatter_data[outlier_columns].quantile(0.75)
+iqr = q3 - q1
+within_limits = (
+    scatter_data[outlier_columns].ge(q1 - 1.5 * iqr)
+    & scatter_data[outlier_columns].le(q3 + 1.5 * iqr)
+).all(axis=1)
+outliers = scatter_data.loc[~within_limits]
+total_cameras = len(scatter_data)
+if exclude_outliers:
+    scatter_data = scatter_data.loc[within_limits].copy()
+st.caption(
+    f"Showing {len(scatter_data)} of {total_cameras} cameras; "
+    f"{len(outliers) if exclude_outliers else 0} excluded. "
+    "This filter affects only this scatterplot and its statistics."
+)
+if not outliers.empty:
+    with st.expander("See cameras flagged as outliers"):
+        st.dataframe(
+            outliers[["camera_id", "name_en", *outlier_columns]],
+            use_container_width=True,
+            hide_index=True,
+        )
 
 # Classify taxi activity by detections per frame
 scatter_data["activity_level"] = pd.cut(
@@ -489,6 +516,42 @@ if not scatter_data.empty:
         opacity=0.7,
     )
 
+
+    x = scatter_data["dist_rail_m"].to_numpy(dtype=float)
+    y = scatter_data["taxi_detections_per_frame"].to_numpy(dtype=float)
+    if len(x) >= 2 and np.ptp(x) > 0:
+        slope, intercept = np.polyfit(x, y, 1)
+        line_x = [float(x.min()), float(x.max())]
+        fig_scatter.add_scatter(
+            x=line_x,
+            y=[float(slope * value + intercept) for value in line_x],
+            mode="lines",
+            name="Linear trend (displayed cameras)",
+            line={"color": "#20A486", "width": 3, "dash": "dash"},
+            hovertemplate="Linear trend<br>Distance: %{x:.0f} m<br>Taxi detections / frame: %{y:.3f}<extra></extra>",
+        )
+        if np.ptp(y) > 0:
+            regression = linregress(x, y)
+            correlation = float(regression.rvalue)
+            st.caption(
+                f"Pearson r = {correlation:.3f} | R² = {correlation ** 2:.3f} | "
+                f"n = {len(x)} cameras. Dashed line: ordinary least-squares fit. "
+                "Association does not establish causation."
+            )
+            if len(x) >= 3:
+                significance = "significant" if regression.pvalue < 0.05 else "not significant"
+                st.caption(
+                    f"Two-sided p = {regression.pvalue:.4g}: {significance} at α = 0.05 "
+                    "for a zero linear slope. This exploratory test assumes independent "
+                    "camera observations; spatial dependence and data-based exclusions "
+                    "can affect inference."
+                )
+            else:
+                st.caption("At least three cameras are needed to assess significance.")
+        else:
+            st.caption("Taxi activity is constant; Pearson correlation is undefined.")
+    else:
+        st.caption("A linear trend needs at least two cameras with different rail distances.")
 
     fig_scatter.update_layout(
         legend_title_text="Point Type",
